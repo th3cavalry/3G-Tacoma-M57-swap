@@ -1,0 +1,11 @@
+# No flash dumps, captures or logs (they can contain VINs)
+*.bin
+*.ori
+*.mod
+logs/
+captures/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
