@@ -1,0 +1,63 @@
+# 3G Tacoma M57 Swap
+
+Single place to track everything about putting a BMW M57 diesel drivetrain from a 2011 X5 35d (E70) into a 2016 Toyota Tacoma TRD Sport 4x4 (3rd gen).
+
+**Status: planning.** Nothing in this repo has been bench-tested yet. Every claim is labelled with how much we trust it (see [Conventions](#conventions)).
+
+---
+
+## Build at a glance
+
+| | |
+|---|---|
+| Chassis | 2016 Tacoma TRD Sport 4x4, 3.5L 2GR-FKS removed, Toyota ECM removed |
+| Donor | 2011 BMW X5 35d (E70) |
+| Engine | BMW M57 (US M57D30T2), DDE7.3 = Bosch EDC17CP09, run standalone |
+| Transmission | BMW ZF 6HP28 with its EGS |
+| Transfer case | BMW ATC700, controlled by an ESP32 |
+| Kept from donor | DDE, engine, 6HP28 + EGS, transfer case, CAS (all from the same donor, married) |
+| Use | Off-road only (Baja / trophy sand dune race truck). Donor is already DPF/EGR deleted and tuned |
+
+## Architecture
+
+The Tacoma network stays as it is, minus the ECM. The BMW parts get their own CAN trunk. One gateway sits between the two and is the only thing connected to both.
+
+```
+ BMW PT-CAN trunk                                      Tacoma CAN (stock, ECM removed)
+ ----------------                                      -----------------------------
+ DDE7.3 (EDC17CP09) --+                                 Instrument cluster
+ EGS (6HP28)  --------+                                 ABS / VSC
+ CAS  ----------------+-- [ ESP32-CAN-X2 gateway ] --   Body modules
+ Shifter ESP32  ------+
+ Transfer-case ESP32 -+
+```
+
+Rule for every BMW module that is no longer in the truck: **emulate it** (the gateway or an ESP32 sends what the DDE/EGS expects) or **ignore it** (its CAN timeout/fault is neutralised in the DDE). The DDE can be modified, so most body modules are ignored. The EGS and CAS are not modified, so anything they need has to be supplied.
+
+## Repo map
+
+| File | What's in it |
+|---|---|
+| [docs/build-plan.md](docs/build-plan.md) | Goals, hardware, architecture decisions, what was considered and dropped |
+| [docs/modules.md](docs/modules.md) | Every donor module: keep / replace / disable, the frames and DDE faults tied to it |
+| [docs/can-reference.md](docs/can-reference.md) | CAN IDs, bus notes and fault codes collected so far, with confidence levels |
+| [docs/vehicles.md](docs/vehicles.md) | Donor and chassis details, baseline of the Tacoma before the swap |
+| [docs/todo.md](docs/todo.md) | Open items and the order to do them in |
+| [docs/research-sources.md](docs/research-sources.md) | Links worth keeping, and what each is good for |
+| [docs/journal.md](docs/journal.md) | Dated log of decisions and changes |
+
+## Related repos
+
+| Repo | Role in this build |
+|---|---|
+| [ESP32-S3-CANBUS-Gateway](https://github.com/th3cavalry/ESP32-S3-CANBUS-Gateway) | Generic CAN-to-CAN translation firmware for the Autosport Labs ESP32-CAN-X2. This swap is one profile inside it. |
+| [EDC17CP09-Swap-Library](https://github.com/th3cavalry/EDC17CP09-Swap-Library) | Which donor modules the DDE expects, what it logs when they are gone, how each is disabled or replaced |
+| [EDC17CP09-Master-XDF-Library](https://github.com/th3cavalry/EDC17CP09-Master-XDF-Library) | TunerPro XDF definitions for BMW EDC17CP09 ECUs, plus the Python XDF generator tools |
+
+The gateway and swap library are written to be useful for other people's swaps. This repo is the opposite: it is specific to this truck and tracks everything, including the parts that don't belong in the generic repos.
+
+## Conventions
+
+- **Status words:** `untested` (nothing tried on real hardware), `listed` (named in a published source), `dbc` (taken from a community CAN database for a related chassis), `verified` (confirmed on our own bench or truck). Everything is `untested` today.
+- **No dumps, logs with VINs, or personal data** are committed. `.gitignore` blocks `*.bin` and `logs/`.
+- **Add a source** next to any claim about a CAN ID, pin or fault code.
