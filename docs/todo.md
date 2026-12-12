@@ -4,10 +4,9 @@ Ordered roughly by when it blocks something.
 
 ## Decisions that unblock other work
 
-- [ ] Intended use: off-road only race truck, or mostly street with some sand? Affects mounts, NVH, cooling and fuel range.
+- [ ] Fueling: keep the BMW fuel pump module (EKP) to control the Bosch 044 pump, or drop it and handle fault 49B8 another way.
 - [ ] Accelerator pedal: change the DDE firmware to accept the Toyota pedal (preferred in the notes), or finish and build the signal-conditioner board.
-- [ ] Shifter: separate ESP32 or handled by the gateway. Check frames 0x192 and 0x198 on an E70.
-- [ ] EKP fuel pump: keep the BMW pump module or handle fault 49B8 another way. (The notes also list two external Bosch 044 pumps on hand, which suggests the BMW module is not used. Confirm.)
+- [ ] Confirm the shifter reading: the ESP32 stands in for the BMW selector toward the GS19D, which stays in place (not a replacement for the GS19D).
 - [ ] Which of the two drivetrains is for install and which is for the bench.
 
 ## Before the 2GR comes out
@@ -38,7 +37,7 @@ Ordered roughly by when it blocks something.
 - [ ] Fill in the Tacoma/BMW gateway profile from the logs.
 - [ ] Build the frames the BMW side needs from Toyota ABS/VSC: wheel speeds, vehicle speed, DSC status, torque demand.
 - [ ] Build the Toyota gear frame for the cluster from transmission data.
-- [ ] Shifter logic: brake interlock, debouncing, Sport and +/- bump shifts.
+- [ ] Shifter ESP32: brake interlock, debouncing, Sport and +/- bump shifts; verify frames 0x192 and 0x198 on an E70.
 - [ ] Transfer-case controller: wheel-slip detection and PID clutch-pack control for the ATC700; 2WD / 4H / 4L dial.
 - [ ] Run `pio run` on the gateway for the first time on real hardware.
 
@@ -50,7 +49,7 @@ Ordered roughly by when it blocks something.
 
 ## Mechanical
 
-- [ ] Engine mounts (draft on paper first; vacuum mounts versus polyurethane).
+- [ ] Engine mounts (draft on paper first; vacuum mounts versus polyurethane, with comfort in mind).
 - [ ] Custom baffled steel wet sump oil pan, clearing steering rack and front differential; remote oil filter plate.
 - [ ] Fuel system: -8 AN suction with 100-micron pre-filters, -6 AN return with bypass regulator, mount the two Bosch 044 pumps.
 - [ ] Decide on the 33 gal tank upgrade versus the stock 21.1 gal.

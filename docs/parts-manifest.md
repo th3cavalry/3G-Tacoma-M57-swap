@@ -1,6 +1,6 @@
 # Parts and systems manifest
 
-Master list of components and decisions, merged from a memory export of earlier planning in another AI assistant (Gemini, pasted Dec 12, 2026). It has **not** been checked against the rest of this repo's notes except where the conflicts table below says so. Everything is `untested`.
+Master list of components and decisions, merged from a memory export of earlier planning in another AI assistant (Gemini, pasted Dec 12, 2026) and updated with the owner's answers the same day. Apart from the conflicts table below, it has **not** been checked against the rest of this repo's notes. Everything is `untested`.
 
 The export mentions future phases and deferred chassis upgrades, but the pasted text ends at the ECU section, so those are missing. Paste them in if they exist.
 
@@ -9,21 +9,22 @@ The export mentions future phases and deferred chassis upgrades, but the pasted 
 | Item | Detail |
 |---|---|
 | Target chassis | 2016 Toyota Tacoma Double Cab TRD Sport 4x4 |
-| Donor engine | US-spec BMW E70 X5 xDrive35d, M57TU2 3.0L twin-turbo diesel |
+| Donor engine | US-spec BMW E70 X5 xDrive35d 3.0L twin-turbo diesel. It is the only M57 version used in the USA (notes call it both M57TU2 and M57D30T2) |
 | Inventory | 2 complete E70 M57 drivetrains |
 | Transmission | ZF 6HP28 automatic, keeping the stock Bosch GS19D mechatronics unit |
 | Transfer case | BMW ATC700 |
 
 ## 2. Mechanical, oiling, fuel and exhaust
 
-Mounts and oiling are still in planning.
+Mounts and oiling are still in planning. The truck is off-road only but should still be comfortable.
 
 | System | Plan |
 |---|---|
-| Engine mounts | Custom-fabricated, drafted on paper first. Weighing vacuum mounts against polyurethane bushings (NVH versus durability) |
+| Engine mounts | Custom-fabricated, drafted on paper first. Weighing vacuum mounts against polyurethane bushings (NVH versus durability); comfort counts even though the truck is off-road only |
 | Oil pan | Custom baffled steel wet sump (chosen over dry sump), built to clear the Tacoma steering rack and front differential |
 | Oil filter | Remote filter relocation plate |
 | Fuel pumps | Two external Bosch 044 pumps, on hand |
+| Fueling approach | **Undecided.** One option is to keep the BMW fuel pump module (EKP) and have it control the 044 pump |
 | Fuel lines | -8 AN suction with 100-micron pre-filters; -6 AN return with a bypass fuel pressure regulator |
 | Range estimate | About 25-27 MPG gives roughly 527-570 miles on the stock 21.1 gal tank, or roughly 792-891 miles with a 33 gal tank. These are planning estimates, not measured |
 | Exhaust | Custom downpipe to clear firewall, frame rail and front driveshaft. Emissions hardware already deleted |
@@ -43,9 +44,8 @@ Mounts and oiling are still in planning.
 ## 4. Firmware and cab controls
 
 - **Platform:** Autosport Labs ESP32-CAN-X2 for Toyota/BMW CAN translation.
-- **Dual-CAN bridge and shifter:**
-  - Translates the Tacoma console shifter (PRND, Sport, and +/- bump shifts) with brake interlock and software debouncing into E70 PT-CAN frames (0x192 and 0x198) for the 6HP28.
-  - Bridges RPM, coolant temperature, speed and gear state from the BMW bus to the Tacoma cluster and chassis network.
+- **Shifter:** the Toyota console shifter (PRND, Sport, +/- bump shifts) is read by its own ESP32, which emulates the BMW side toward the 6HP28 controller. It handles brake interlock and software debouncing and sends the BMW gear-selector frames (0x192 and 0x198 per the export; unconfirmed on the E70). The owner's wording is "emulating the BMW EGS", read here as standing in for the BMW selector toward the GS19D, which stays in place. Confirm that reading.
+- **Dual-CAN bridge:** moves RPM, coolant temperature, speed and gear state from the BMW bus to the Tacoma cluster and chassis network.
 - **ATC700 controller:** reads the factory Tacoma 4x4 selector, runs custom C++ wheel-slip detection and PID control of the clutch-pack actuator to manage torque split and lockup.
 
 ## 5. ECU calibration and tooling
@@ -55,17 +55,17 @@ Mounts and oiling are still in planning.
   - Mask the CAN-timeout faults for missing modules (Com_ and DSM_ groups) so the DDE doesn't enter limp mode without the DSC, KOMBI, JBE or EKP.
   - Disable fallback torque limits, vehicle-speed limits (VehV_), brake-switch plausibility overrides (Brk_), and fan and alternator bus faults (Fan_, Alt_).
 
-## Where this differs from the rest of the repo
+## Conflicts between the export and earlier notes
 
-| Topic | Elsewhere in this repo | This manifest | To resolve |
-|---|---|---|---|
-| Intended use | Off-road only Baja / trophy sand dune race truck | Mount planning assumes about 80% daily street driving and 20% sand, rough terrain and jumps | Decide which. It changes the mount, NVH, and cooling choices |
-| Shifter | Separate ESP32 emulating the BMW selector | The gateway does shifter translation (0x192 / 0x198) | Pick one. A separate board isolates faults; the gateway saves a part. 0x198 is not yet in [can-reference](can-reference.md) and needs checking on an E70 |
-| Pedal | Not covered before | Signal-conditioner board, or DDE firmware change (preferred) | Needs a decision and, if the board, a finished design |
-| Starting | Not covered before | Tacoma push-button start retained, IG2 to terminal 15 wake-up | Needs a wiring plan and a check of how the CAS expects to be woken |
-| Drivetrain count | Not stated | Two complete drivetrains on hand | Note which is for install and which is spare/bench |
-| Engine code | "US M57D30T2" in [build-plan](build-plan.md) | "M57TU2" | Confirm from the donor engine plate |
-| Module list on the PT-CAN | Also lists ESP32 shifter, ESP32 transfer-case, and the gateway | Only DDE7, CAS3, GS19D | Not a real conflict: this list is the BMW modules only |
+| Topic | Resolution |
+|---|---|
+| Intended use | **Resolved.** Off-road only, but comfort still matters. The 80% street assumption in the export is dropped; NVH stays a factor in mount choice |
+| Shifter | **Resolved.** Separate ESP32 for the shifter, not the gateway. Frame 0x198 still needs checking on an E70 (not yet in [can-reference](can-reference.md)) |
+| Engine code | **Resolved.** It is the US-market M57, the only version used in the USA. The two names in the notes refer to it |
+| Fuel pump module | **Open.** May keep the BMW module (EKP) to control the Bosch 044 pump. Until decided, fault 49B8 stays an open item |
+| Pedal | **Open.** Needs a decision, and a finished design if the board route is chosen |
+| Starting | **Open.** Needs a wiring plan and a check of how the CAS expects to be woken |
+| Drivetrain count | **Open.** Note which is for install and which is spare/bench |
 
 ## Left out on purpose
 

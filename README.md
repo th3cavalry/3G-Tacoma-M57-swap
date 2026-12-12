@@ -12,12 +12,14 @@ Single place to track everything about putting a BMW M57 diesel drivetrain from 
 |---|---|
 | Chassis | 2016 Tacoma Double Cab TRD Sport 4x4, 3.5L 2GR-FKS removed, Toyota ECM removed |
 | Donor | 2011 BMW X5 35d (E70). Two complete drivetrains on hand |
-| Engine | BMW M57 (M57TU2), DDE7.3 = Bosch EDC17CP09, run standalone |
+| Engine | US-market BMW M57, the only M57 version used in the USA. DDE7.3 = Bosch EDC17CP09, run standalone |
 | Transmission | BMW ZF 6HP28 with its GS19D controller |
 | Transfer case | BMW ATC700, controlled by an ESP32 |
+| Shifter | Toyota shifter read by an ESP32 that emulates the BMW side for the transmission controller |
+| Fuel | Undecided. Option: keep the BMW fuel pump module and have it control the external Bosch 044 pump |
 | Starting | Tacoma push-button start kept; Tacoma IG2 drives the BMW terminal 15 wake-up |
 | Kept from donor | DDE, engine, 6HP28 + controller, transfer case, CAS3 and keys (all from the same donor, married) |
-| Use | Under review: earlier notes say off-road only (Baja / trophy sand dune race truck); a later list assumes about 80% street. See [parts-manifest](docs/parts-manifest.md) |
+| Use | Off-road only (Baja / trophy sand dune race truck), but it should still be comfortable, so NVH matters in the mount and driveline choices |
 
 ## Architecture
 
