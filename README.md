@@ -44,6 +44,8 @@ Rule for every BMW module that is no longer in the truck: **emulate it** (the ga
 | [docs/parts-manifest.md](docs/parts-manifest.md) | Master list of components: drivetrain, fuel, oiling, exhaust, electrical, pedal, firmware, ECU. Includes open conflicts |
 | [docs/build-plan.md](docs/build-plan.md) | Goals, hardware, architecture decisions, what was considered and dropped |
 | [docs/how-it-works.md](docs/how-it-works.md) | How the donor start sequence, selector, transfer case, DDE and Toyota meter signals behave, and what each means for the swap |
+| [docs/e9x-bench-notes.md](docs/e9x-bench-notes.md) | What a long E9x bench-setup forum thread says about bus layout, wake-up, counters and checksums, and power faults |
+| [docs/e65-pt-can-notes.md](docs/e65-pt-can-notes.md) | E65 PT-CAN reverse-engineering repo: the 6HP26's required message list and decoded layouts |
 | [docs/modules.md](docs/modules.md) | Every donor module: keep / replace / disable, the frames and DDE faults tied to it |
 | [docs/can-reference.md](docs/can-reference.md) | CAN IDs, bus notes and fault codes collected so far, with confidence levels |
 | [docs/vehicles.md](docs/vehicles.md) | Donor and chassis details, baseline of the Tacoma before the swap |
