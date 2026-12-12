@@ -4,7 +4,7 @@ Everything here is planning-stage. Nothing has been bench-tested.
 
 ## Goal
 
-Put the BMW M57 diesel drivetrain from a 2011 X5 35d into a 2016 Tacoma TRD Sport 4x4 as an off-road-only Baja / trophy sand dune race truck that is still comfortable to be in. Emissions compliance is not needed. The donor is already DPF/EGR deleted and tuned.
+Put the BMW M57 diesel drivetrain from a 2011 X5 35d into a 2016 Toyota Tacoma TRD Sport 4x4 as an off-road-only Baja / trophy sand dune race truck that is still comfortable to be in. Emissions compliance is not needed. The donor is already DPF/EGR deleted and tuned.
 
 ## Hardware
 
@@ -15,7 +15,7 @@ Put the BMW M57 diesel drivetrain from a 2011 X5 35d into a 2016 Tacoma TRD Spor
 | Transmission | BMW ZF 6HP28 with its controller, replacing the stock Toyota automatic for strength |
 | Transfer case | BMW ATC700 from the donor, controlled by an ESP32 |
 | Immobilizer module | CAS from the donor, kept. The 6HP28 needs it to shift out of park. The DDE, engine, trans, transfer case and CAS are all from the same donor (married) |
-| Shifter | Toyota shifter read by an ESP32 that emulates the BMW side toward the transmission controller |
+| Shifter | Toyota shifter (position sensing believed to be hall sensors, unconfirmed) read by an ESP32, which translates the position into the BMW frames the 6HP28 controller needs and sends them on the BMW bus |
 | Fuel | Undecided. Option: keep the BMW fuel pump module and have it control the external Bosch 044 pump |
 | Gateway | Autosport Labs ESP32-CAN-X2 (dual CAN) running the [ESP32-S3-CANBUS-Gateway](https://github.com/th3cavalry/ESP32-S3-CANBUS-Gateway) firmware |
 | Toyota ECM | Removed |
@@ -39,7 +39,13 @@ The DDE can be modified (see the XDF library). The transmission controller and C
 
 ### Shifter
 
-The Toyota shifter position is read by its own ESP32, which emulates the BMW side toward the 6HP28 controller (brake interlock, debouncing, Sport and +/- bump shifts). The cluster's gear indicator comes from the transmission's gear frame, translated to a Toyota frame by the gateway. An earlier note suggests 0x3BC as the lead for the Toyota gear frame; that is unconfirmed. The owner's wording was "emulating the BMW EGS"; this plan reads it as emulating the selector, with the GS19D staying in place. Confirm.
+A dedicated ESP32 does three jobs:
+
+1. **Read** the Toyota shifter position. The shifter is believed to use hall sensors; the signal type, connector and pinout still need to be confirmed.
+2. **Translate** that position (PRND, Sport, +/- bump shifts) into what the BMW bus needs, including a brake interlock and software debouncing.
+3. **Send** the BMW gear-selector frames onto the BMW PT-CAN bus for the 6HP28 controller. The export lists 0x192 and 0x198; both are unconfirmed on the E70.
+
+The 6HP28's own controller stays in place and is not replaced. The cluster's gear indicator comes from the transmission's gear frame, translated to a Toyota frame by the gateway. An earlier note suggests 0x3BC as the lead for the Toyota gear frame; that is unconfirmed.
 
 ### Transfer case
 

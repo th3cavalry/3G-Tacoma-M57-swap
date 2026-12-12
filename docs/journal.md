@@ -4,7 +4,8 @@ Newest first.
 
 ## 2026-12-12
 
-- Owner answers: the truck is off-road only but should still be comfortable; the Toyota shifter gets its own ESP32 emulating the BMW side; fueling is undecided (may keep the BMW fuel pump module to control the Bosch 044); the engine is the only M57 version used in the USA. Conflicts in the manifest updated to match.
+- Shifter design clarified: a dedicated ESP32 reads the Toyota shifter position (believed to be hall sensors), translates it into what the BMW bus needs, and sends it out. The 6HP28's own controller stays. Added a to-do to identify the Toyota shifter's outputs before it is disconnected.
+- Owner answers: the truck is off-road only but should still be comfortable; fueling is undecided (may keep the BMW fuel pump module to control the Bosch 044); the engine is the only M57 version used in the USA. Conflicts in the manifest updated to match.
 - Merged a memory export from another assistant into [parts-manifest](parts-manifest.md): oiling, fuel, exhaust, pedal conditioning, push-button start, firmware scope.
 - Created this repo to track the whole swap in one place.
 - Reviewed a forwarded email from July 2026 with E9x bench, CAN and wiring-diagram links. The sites blocked automated access, so searched the open web for E9x CAN documentation and recorded the useful frames in [can-reference](can-reference.md).

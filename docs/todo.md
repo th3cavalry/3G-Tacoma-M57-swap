@@ -6,7 +6,6 @@ Ordered roughly by when it blocks something.
 
 - [ ] Fueling: keep the BMW fuel pump module (EKP) to control the Bosch 044 pump, or drop it and handle fault 49B8 another way.
 - [ ] Accelerator pedal: change the DDE firmware to accept the Toyota pedal (preferred in the notes), or finish and build the signal-conditioner board.
-- [ ] Confirm the shifter reading: the ESP32 stands in for the BMW selector toward the GS19D, which stays in place (not a replacement for the GS19D).
 - [ ] Which of the two drivetrains is for install and which is for the bench.
 
 ## Before the 2GR comes out
@@ -15,6 +14,7 @@ Ordered roughly by when it blocks something.
 - [ ] Capture the cluster's gear, 4WD and MIL behaviour while logging.
 - [ ] Note the bitrate and tap point on the Tacoma bus.
 - [ ] Note how the Tacoma push-button start behaves (IG1, IG2, ST) so it can drive the BMW wake-up and starter.
+- [ ] Identify the Toyota shifter's outputs before it is disconnected: confirm hall sensors (or whatever it uses), connector pinout, supply voltage, signal type (analog, digital or PWM), and the value for each of P, R, N, D, Sport and +/-.
 
 ## Bench: DDE and transmission
 
@@ -37,7 +37,7 @@ Ordered roughly by when it blocks something.
 - [ ] Fill in the Tacoma/BMW gateway profile from the logs.
 - [ ] Build the frames the BMW side needs from Toyota ABS/VSC: wheel speeds, vehicle speed, DSC status, torque demand.
 - [ ] Build the Toyota gear frame for the cluster from transmission data.
-- [ ] Shifter ESP32: brake interlock, debouncing, Sport and +/- bump shifts; verify frames 0x192 and 0x198 on an E70.
+- [ ] Shifter ESP32: read the Toyota shifter, map positions to BMW selector frames, brake interlock, debouncing, Sport and +/- bump shifts; verify frames 0x192 and 0x198 on an E70 (log the selector on a bench or donor car if possible).
 - [ ] Transfer-case controller: wheel-slip detection and PID clutch-pack control for the ATC700; 2WD / 4H / 4L dial.
 - [ ] Run `pio run` on the gateway for the first time on real hardware.
 

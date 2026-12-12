@@ -44,7 +44,7 @@ Mounts and oiling are still in planning. The truck is off-road only but should s
 ## 4. Firmware and cab controls
 
 - **Platform:** Autosport Labs ESP32-CAN-X2 for Toyota/BMW CAN translation.
-- **Shifter:** the Toyota console shifter (PRND, Sport, +/- bump shifts) is read by its own ESP32, which emulates the BMW side toward the 6HP28 controller. It handles brake interlock and software debouncing and sends the BMW gear-selector frames (0x192 and 0x198 per the export; unconfirmed on the E70). The owner's wording is "emulating the BMW EGS", read here as standing in for the BMW selector toward the GS19D, which stays in place. Confirm that reading.
+- **Shifter:** a dedicated ESP32 reads the Toyota console shifter position (believed to be hall sensors, unconfirmed), translates it (PRND, Sport, +/- bump shifts, with brake interlock and software debouncing) into what the BMW bus needs, and sends the BMW gear-selector frames (0x192 and 0x198 per the export; unconfirmed on the E70) to the 6HP28 controller. The GS19D stays in place.
 - **Dual-CAN bridge:** moves RPM, coolant temperature, speed and gear state from the BMW bus to the Tacoma cluster and chassis network.
 - **ATC700 controller:** reads the factory Tacoma 4x4 selector, runs custom C++ wheel-slip detection and PID control of the clutch-pack actuator to manage torque split and lockup.
 
@@ -60,7 +60,7 @@ Mounts and oiling are still in planning. The truck is off-road only but should s
 | Topic | Resolution |
 |---|---|
 | Intended use | **Resolved.** Off-road only, but comfort still matters. The 80% street assumption in the export is dropped; NVH stays a factor in mount choice |
-| Shifter | **Resolved.** Separate ESP32 for the shifter, not the gateway. Frame 0x198 still needs checking on an E70 (not yet in [can-reference](can-reference.md)) |
+| Shifter | **Resolved.** Separate ESP32 that reads the Toyota shifter, translates the position and sends BMW frames; the gateway is not involved. Still to confirm: the Toyota shifter's sensor type and pinout, and frame 0x198 on an E70 (not yet in [can-reference](can-reference.md)) |
 | Engine code | **Resolved.** It is the US-market M57, the only version used in the USA. The two names in the notes refer to it |
 | Fuel pump module | **Open.** May keep the BMW module (EKP) to control the Bosch 044 pump. Until decided, fault 49B8 stays an open item |
 | Pedal | **Open.** Needs a decision, and a finished design if the board route is chosen |
