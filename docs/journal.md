@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 2026-12-12 (evening)
+
+- Read the saved five-page SpoolStreet "e9x bench setup" thread end to end. Useful parts condensed in [e9x-bench-notes](e9x-bench-notes.md): bus layout and speeds, 15WUP is a plain 12 V, DSC needs it to appear on PT-CAN, alive-counter and checksum rules for 0x0A8/0x0A9/0x0AA, supply faults blocking coding. The CAS firmware, VIN editing and key cloning parts of the thread were deliberately not recorded (this build keeps the genuine CAS3 and keys).
+
 ## 2026-12-12 (later)
 
 - Researched how the donor systems operate and wrote it up in [how-it-works](how-it-works.md): CAS3 start sequence, E70 selector and interlocks, transfer-case control, DDE-side dependencies, pedal signals, Tacoma meter inputs.
