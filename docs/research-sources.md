@@ -18,7 +18,7 @@ The collaborator's open question was whether to use the aftermarket-ECU route or
 - rusEFI E65 CAN bus wiki and forum thread: PT-CAN and local bus message lists.
 - MaxxECU BMW E9x OEM CAN protocol page: what an aftermarket ECU must send to keep an E9x dash happy, including forwarding transmission messages across buses.
 - veikkos e90-can-cluster and the Arduino forum threads "Controlling BMW E90 instrument cluster": driving a cluster with Arduino and MCP2515. Several users report the cluster not waking when the ignition frame is replayed without a moving counter.
-- Hei... brent-stone CAN_Reverse_Engineering: tooling for decoding unknown CAN logs.
+- brent-stone CAN_Reverse_Engineering (GitHub): tooling for decoding unknown CAN logs.
 - iDoka awesome-automotive-can-id and JJToB Car-CAN-Message-DB: indexes of public CAN databases.
 
 ## Bench and module references
