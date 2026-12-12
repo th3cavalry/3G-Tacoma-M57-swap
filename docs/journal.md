@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-12 (later)
+
+- Researched how the donor systems operate and wrote it up in [how-it-works](how-it-works.md): CAS3 start sequence, E70 selector and interlocks, transfer-case control, DDE-side dependencies, pedal signals, Tacoma meter inputs.
+- Main findings: the 6HP28 EGS enforces the brake and park interlocks itself, so the shifter ESP32 should only report driver intent. The real selector uses PT-CAN and LIN. The ATC700 control unit takes a locking request from the DSC over PT-CAN, so there are two ways to handle it. The Tacoma meter wants speed on a hardwired input as well as CAN, and the A/C amplifier wants an RPM square wave.
+- Gaps: no E70 frame layouts for the selector, no DSC-to-transfer-case message, no pinouts for the transfer-case control unit, no Tacoma CAN database. All are added to the to-do list as bench/capture items.
+- Some forum and training-document sites were unreachable or needed logins; those were not worked around.
+
 ## 2026-12-12
 
 - Shifter design clarified: a dedicated ESP32 reads the Toyota shifter position (believed to be hall sensors), translates it into what the BMW bus needs, and sends it out. The 6HP28's own controller stays. Added a to-do to identify the Toyota shifter's outputs before it is disconnected.

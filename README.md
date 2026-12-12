@@ -43,6 +43,7 @@ Rule for every BMW module that is no longer in the truck: **emulate it** (the ga
 |---|---|
 | [docs/parts-manifest.md](docs/parts-manifest.md) | Master list of components: drivetrain, fuel, oiling, exhaust, electrical, pedal, firmware, ECU. Includes open conflicts |
 | [docs/build-plan.md](docs/build-plan.md) | Goals, hardware, architecture decisions, what was considered and dropped |
+| [docs/how-it-works.md](docs/how-it-works.md) | How the donor start sequence, selector, transfer case, DDE and Toyota meter signals behave, and what each means for the swap |
 | [docs/modules.md](docs/modules.md) | Every donor module: keep / replace / disable, the frames and DDE faults tied to it |
 | [docs/can-reference.md](docs/can-reference.md) | CAN IDs, bus notes and fault codes collected so far, with confidence levels |
 | [docs/vehicles.md](docs/vehicles.md) | Donor and chassis details, baseline of the Tacoma before the swap |
@@ -62,6 +63,6 @@ The gateway and swap library are written to be useful for other people's swaps. 
 
 ## Conventions
 
-- **Status words:** `untested` (nothing tried on real hardware), `listed` (named in a published source), `dbc` (taken from a community CAN database for a related chassis), `verified` (confirmed on our own bench or truck). Everything is `untested` today.
+- **Status words:** `untested` (nothing tried on real hardware), `listed` (named in a published source), `dbc` (taken from a community CAN database for a related chassis), `verified` (confirmed on our own bench or truck). Everything is `untested` today. In [how-it-works](docs/how-it-works.md) the word `analogy` marks facts from a different chassis.
 - **No dumps, logs with VINs, or personal data** are committed. `.gitignore` blocks `*.bin` and `logs/`.
 - **Add a source** next to any claim about a CAN ID, pin or fault code.
