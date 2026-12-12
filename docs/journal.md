@@ -4,6 +4,7 @@ Newest first.
 
 ## 2026-12-12
 
+- Merged a memory export from another assistant into [parts-manifest](parts-manifest.md): oiling, fuel, exhaust, pedal conditioning, push-button start, firmware scope. Listed where it disagrees with earlier notes (intended use, shifter location, engine code) instead of choosing silently.
 - Created this repo to track the whole swap in one place.
 - Reviewed a forwarded email from July 2026 with E9x bench, CAN and wiring-diagram links. The sites blocked automated access, so searched the open web for E9x CAN documentation and recorded the useful frames in [can-reference](can-reference.md).
 - Pulled project context from earlier notes and chats into the docs here.

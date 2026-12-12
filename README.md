@@ -10,13 +10,14 @@ Single place to track everything about putting a BMW M57 diesel drivetrain from 
 
 | | |
 |---|---|
-| Chassis | 2016 Tacoma TRD Sport 4x4, 3.5L 2GR-FKS removed, Toyota ECM removed |
-| Donor | 2011 BMW X5 35d (E70) |
-| Engine | BMW M57 (US M57D30T2), DDE7.3 = Bosch EDC17CP09, run standalone |
-| Transmission | BMW ZF 6HP28 with its EGS |
+| Chassis | 2016 Tacoma Double Cab TRD Sport 4x4, 3.5L 2GR-FKS removed, Toyota ECM removed |
+| Donor | 2011 BMW X5 35d (E70). Two complete drivetrains on hand |
+| Engine | BMW M57 (M57TU2), DDE7.3 = Bosch EDC17CP09, run standalone |
+| Transmission | BMW ZF 6HP28 with its GS19D controller |
 | Transfer case | BMW ATC700, controlled by an ESP32 |
-| Kept from donor | DDE, engine, 6HP28 + EGS, transfer case, CAS (all from the same donor, married) |
-| Use | Off-road only (Baja / trophy sand dune race truck). Donor is already DPF/EGR deleted and tuned |
+| Starting | Tacoma push-button start kept; Tacoma IG2 drives the BMW terminal 15 wake-up |
+| Kept from donor | DDE, engine, 6HP28 + controller, transfer case, CAS3 and keys (all from the same donor, married) |
+| Use | Under review: earlier notes say off-road only (Baja / trophy sand dune race truck); a later list assumes about 80% street. See [parts-manifest](docs/parts-manifest.md) |
 
 ## Architecture
 
@@ -26,18 +27,19 @@ The Tacoma network stays as it is, minus the ECM. The BMW parts get their own CA
  BMW PT-CAN trunk                                      Tacoma CAN (stock, ECM removed)
  ----------------                                      -----------------------------
  DDE7.3 (EDC17CP09) --+                                 Instrument cluster
- EGS (6HP28)  --------+                                 ABS / VSC
- CAS  ----------------+-- [ ESP32-CAN-X2 gateway ] --   Body modules
+ 6HP28 controller  ---+                                 ABS / VSC
+ CAS3  ---------------+-- [ ESP32-CAN-X2 gateway ] --   Body modules
  Shifter ESP32  ------+
  Transfer-case ESP32 -+
 ```
 
-Rule for every BMW module that is no longer in the truck: **emulate it** (the gateway or an ESP32 sends what the DDE/EGS expects) or **ignore it** (its CAN timeout/fault is neutralised in the DDE). The DDE can be modified, so most body modules are ignored. The EGS and CAS are not modified, so anything they need has to be supplied.
+Rule for every BMW module that is no longer in the truck: **emulate it** (the gateway or an ESP32 sends what the DDE/transmission expects) or **ignore it** (its CAN timeout/fault is neutralised in the DDE). The DDE can be modified, so most body modules are ignored. The transmission controller and CAS are not modified, so anything they need has to be supplied.
 
 ## Repo map
 
 | File | What's in it |
 |---|---|
+| [docs/parts-manifest.md](docs/parts-manifest.md) | Master list of components: drivetrain, fuel, oiling, exhaust, electrical, pedal, firmware, ECU. Includes open conflicts |
 | [docs/build-plan.md](docs/build-plan.md) | Goals, hardware, architecture decisions, what was considered and dropped |
 | [docs/modules.md](docs/modules.md) | Every donor module: keep / replace / disable, the frames and DDE faults tied to it |
 | [docs/can-reference.md](docs/can-reference.md) | CAN IDs, bus notes and fault codes collected so far, with confidence levels |
