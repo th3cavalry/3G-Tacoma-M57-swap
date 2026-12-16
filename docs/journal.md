@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-16
+
+- Researched the 2016 Tacoma automatic shifter and wrote a rough draft in [shifter](shifter.md). The lever is cable-driven. The park/neutral (range) switch is on the transmission and sends P/R/N/D to the ECM. The shifter itself only has the S, "+" and "-" contact switches plus the shift-lock solenoid.
+- Decision: keep the Toyota range switch (84540-60050), remote-mount it on a bracket driven by the shift cable, and read it with a XIAO ESP32-S3 that plays the BMW selector. Everything in the draft is hypothetical: no wiring has been verified or bench-tested.
+- Two AI-generated pin tables conflicted with the service manual on the shifter switch (T23) and range switch (P1) pin order. Only the manual's data is used; the rest is marked `unconfirmed`.
+- Open: the real shifter connector layout (5-pin vs 12-pin descriptions disagree), whether the shifter has its own position output (console PRNDL lights follow the lever), and whether the 6HP28 EGS needs LIN as well as PT-CAN.
+
 ## 2026-12-12 (evening)
 
 - Read the saved five-page SpoolStreet "e9x bench setup" thread end to end. Useful parts condensed in [e9x-bench-notes](e9x-bench-notes.md): bus layout and speeds, 15WUP is a plain 12 V, DSC needs it to appear on PT-CAN, alive-counter and checksum rules for 0x0A8/0x0A9/0x0AA, supply faults blocking coding. The CAS firmware, VIN editing and key cloning parts of the thread were deliberately not recorded (this build keeps the genuine CAS3 and keys).
