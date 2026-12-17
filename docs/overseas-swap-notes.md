@@ -40,7 +40,7 @@ No published build removes a **Toyota** ECM and keeps ABS/VSC/cruise working. Th
 ## Where this disagrees with our repo
 
 - The research found opendbc has no 0x3BB and no torque in 0x2C1. The Tacoma-specific DBC in [tacoma-can-map](tacoma-can-map.md) does define both, so this is resolved for now, still pending our own capture.
-- Fekzen's EDC17 tables show the DDE taking KL15 directly from the CAS, and an N47 table lists a direct DDE-to-CAS bus line. Our repo assumes CAS-to-DDE goes only through the JBE. Check the E70 wiring diagram. See also [subsystems/14](subsystems/14-option-no-cas.md).
+- Fekzen's EDC17 tables show the DDE taking KL15 directly from the CAS, and an N47 table lists a direct DDE-to-CAS bus line. Moot now: the build drops the CAS3 (see [subsystems/14](subsystems/14-immobiliser-and-security.md)); DDE KL15 comes from a relay.
 - Keeping a real E70 GWS on the bus (House of Torque) is a proven alternative to emulating it.
 
 ## Toyota analogy (Prado / Land Cruiser 100 manuals)
