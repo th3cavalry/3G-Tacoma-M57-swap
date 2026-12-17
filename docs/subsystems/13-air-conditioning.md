@@ -24,7 +24,7 @@ Let the DDE control the A/C compressor. Keep the Tacoma manual A/C controls. (Ad
 | Claim | Status | Source |
 |---|---|---|
 | The IHKA (climate module) is the master for the A/C compressor; its command is turned into a variable, proportional drive of the compressor **control valve by the junction box (JBE)** | `listed` | BMW ST605 E70 Climate Control [6] |
-| The engine electronics can request a compressor shut-off, via the JBE | `listed` | [6] |
+| The engine electronics can request a compressor shut-off, via the JBE (JBE not used here; the gateway reads the DDE request instead) | `listed` | [6] |
 | E70 compressors (N52) have a magnetic clutch plus an external control valve | `listed` | [6] |
 | X5 xDrive35d 2009-13 compressor is listed as "A/C compressor with clutch", BMW 64 52 9 185 146 | `listed` (parts catalog) | [7] |
 | One forum reply says the E70 may have no clutch; that fits early clutchless N62 units, not the 35d | `unconfirmed` | [8] |
@@ -47,7 +47,7 @@ XIAO#3:  PWM to the compressor control valve (low-side MOSFET + flyback diode), 
 - The DDE gets the A/C load and can veto (shut-off during full load, overheating, start), which is the factory BMW split.
 - The valve duty-to-displacement curve was not found. Start with a fixed duty and tune by evaporator temperature (Tacoma 0x354 AC_EVAP_TEMP, `dbc`).
 - The Tacoma DBC shows the compressor state on 0x237 (B0 0x01 on / 0x00 off) and AC_ARMED on 0x3B0 ([../tacoma-can-map.md](../tacoma-can-map.md)). Which ECU sends them is not known.
-- Alternative: since the JBE stays in the truck ([01](01-two-bus-architecture.md)), it could drive the valve natively if it got IHKA commands on K-CAN. That needs a K-CAN source we don't have, so it is not the baseline.
+- There is no JBE in this build ([01](01-two-bus-architecture.md)), so the valve drive has to come from XIAO #3.
 
 ## Failure modes
 
