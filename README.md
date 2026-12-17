@@ -49,6 +49,8 @@ Full per-subsystem baseline (unverified): [docs/subsystems](docs/subsystems/READ
 | [docs/donor-pull-list.md](docs/donor-pull-list.md) | What to take out of the donor before it is scrapped, adjusted for this build |
 | [docs/how-it-works.md](docs/how-it-works.md) | How the donor start sequence, selector, transfer case, DDE and Toyota meter signals behave, and what each means for the swap |
 | [docs/subsystems/](docs/subsystems/README.md) | Ground-floor baseline for every subsystem: buses, ABS to BMW, wheel speed, 4x4/ATC700, DDE, CAS3, EGS, chassis integration, brake, interlock, pedal/fuel, controller allocation, A/C. **Wiring unverified and untested** |
+| [docs/gateway-frame-plan.md](docs/gateway-frame-plan.md) | Which frames each side needs: translate vs emulate vs mask, priorities, open items |
+| [docs/testing/](docs/testing/README.md) | Detailed test criteria in five phases (Tacoma in-vehicle, donor teardown, BMW bench, gateway/nodes, integration) and the results log |
 | [docs/tacoma-can-map.md](docs/tacoma-can-map.md) | 3rd gen Tacoma CAN frames from the community DBC: what the gateway must send in place of the ECM, and what it reads |
 | [docs/overseas-swap-notes.md](docs/overseas-swap-notes.md) | What overseas M57 swaps (Land Rover, Patrol, Ranger, Land Cruiser) teach about wiring, power, brake, CAN and products |
 | [docs/shifter.md](docs/shifter.md) | Rough draft of the shifter setup: retained Toyota range switch, XIAO ESP32-S3 pin plan, signals, bench checklist. **Wiring unverified and untested** |
