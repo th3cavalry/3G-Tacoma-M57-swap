@@ -17,7 +17,8 @@ Single place to track everything about putting a BMW M57 diesel drivetrain from 
 | Transfer case | BMW ATC700, controlled by an ESP32 |
 | Shifter | Toyota shifter read by an ESP32 that emulates the BMW side for the transmission controller |
 | Fuel | Undecided. Option: keep the BMW fuel pump module and have it control the external Bosch 044 pump |
-| Starting | Tacoma push-button start kept; Tacoma IG2 drives the BMW terminal 15 wake-up |
+| Starting | Tacoma push-button start kept as the driver's control. The genuine CAS3 produces KL15 / 15WUP / KL50; the Tacoma start request is bridged to the CAS3 button input (see [docs/subsystems/06-cas3.md](docs/subsystems/06-cas3.md)) |
+| A/C | Tacoma manual controls kept; DDE to control the compressor (see [docs/subsystems/13-air-conditioning.md](docs/subsystems/13-air-conditioning.md)) |
 | Kept from donor | DDE, engine, 6HP28 + controller, transfer case, CAS3 and keys (all from the same donor, married) |
 | Use | Off-road only (Baja / trophy sand dune race truck), but it should still be comfortable, so NVH matters in the mount and driveline choices |
 
@@ -37,6 +38,8 @@ The Tacoma network stays as it is, minus the ECM. The BMW parts get their own CA
 
 Rule for every BMW module that is no longer in the truck: **emulate it** (the gateway or an ESP32 sends what the DDE/transmission expects) or **ignore it** (its CAN timeout/fault is neutralised in the DDE). The DDE can be modified, so most body modules are ignored. The transmission controller and CAS are not modified, so anything they need has to be supplied.
 
+Full per-subsystem baseline (unverified): [docs/subsystems](docs/subsystems/README.md).
+
 ## Repo map
 
 | File | What's in it |
@@ -45,6 +48,7 @@ Rule for every BMW module that is no longer in the truck: **emulate it** (the ga
 | [docs/build-plan.md](docs/build-plan.md) | Goals, hardware, architecture decisions, what was considered and dropped |
 | [docs/donor-pull-list.md](docs/donor-pull-list.md) | What to take out of the donor before it is scrapped, adjusted for this build |
 | [docs/how-it-works.md](docs/how-it-works.md) | How the donor start sequence, selector, transfer case, DDE and Toyota meter signals behave, and what each means for the swap |
+| [docs/subsystems/](docs/subsystems/README.md) | Ground-floor baseline for every subsystem: buses, ABS to BMW, wheel speed, 4x4/ATC700, DDE, CAS3, EGS, chassis integration, brake, interlock, pedal/fuel, controller allocation, A/C. **Wiring unverified and untested** |
 | [docs/shifter.md](docs/shifter.md) | Rough draft of the shifter setup: retained Toyota range switch, XIAO ESP32-S3 pin plan, signals, bench checklist. **Wiring unverified and untested** |
 | [docs/e9x-bench-notes.md](docs/e9x-bench-notes.md) | What a long E9x bench-setup forum thread says about bus layout, wake-up, counters and checksums, and power faults |
 | [docs/e65-pt-can-notes.md](docs/e65-pt-can-notes.md) | E65 PT-CAN reverse-engineering repo: the 6HP26's required message list and decoded layouts |
@@ -62,11 +66,12 @@ Rule for every BMW module that is no longer in the truck: **emulate it** (the ga
 | [ESP32-S3-CANBUS-Gateway](https://github.com/th3cavalry/ESP32-S3-CANBUS-Gateway) | Generic CAN-to-CAN translation firmware for the Autosport Labs ESP32-CAN-X2. This swap is one profile inside it. |
 | [EDC17CP09-Swap-Library](https://github.com/th3cavalry/EDC17CP09-Swap-Library) | Which donor modules the DDE expects, what it logs when they are gone, how each is disabled or replaced |
 | [EDC17CP09-Master-XDF-Library](https://github.com/th3cavalry/EDC17CP09-Master-XDF-Library) | TunerPro XDF definitions for BMW EDC17CP09 ECUs, plus the Python XDF generator tools |
+| [Tacoma-ATC700-Standalone](https://github.com/th3cavalry/Tacoma-ATC700-Standalone) | Transfer-case controller firmware draft (XIAO) |
 
 The gateway and swap library are written to be useful for other people's swaps. This repo is the opposite: it is specific to this truck and tracks everything, including the parts that don't belong in the generic repos.
 
 ## Conventions
 
-- **Status words:** `untested` (nothing tried on real hardware), `listed` (named in a published source), `dbc` (taken from a community CAN database for a related chassis), `verified` (confirmed on our own bench or truck). Everything is `untested` today. In [how-it-works](docs/how-it-works.md) the word `analogy` marks facts from a different chassis.
+- **Status words:** `untested` (nothing tried on real hardware), `listed` (named in a published source), `dbc` (taken from a community CAN database for a related chassis), `verified` (confirmed on our own bench or truck), `unconfirmed` (secondary or AI-generated source, or sources disagree; do not wire from it). Everything is `untested` today. In [how-it-works](docs/how-it-works.md) and the subsystem pages, `analogy` marks facts from a different chassis.
 - **No dumps, logs with VINs, or personal data** are committed. `.gitignore` blocks `*.bin` and `logs/`.
 - **Add a source** next to any claim about a CAN ID, pin or fault code.
