@@ -20,10 +20,34 @@ The DDE powers up, wakes, starts and runs standalone, with timeouts for missing 
 
 Fastest real fix: get the A-number connector views for the E70 M57 DDE from BMW wiring documentation and ohm the donor harness.
 
+### Best analogy so far: N57 EDC17CP09/CP45 (`analogy`, fekzen [2] cross-checked with an e90post pinout [5])
+
+| X20001 (40-pin) | Function | Notes |
+|---|---|---|
+| 3 | Brake light switch | both sources |
+| 7 | Start signal / start enable from CAS | both sources; may be A_S_Start |
+| 11 | Brake light test switch | fekzen |
+| 12 | Terminal 15 from CAS | fekzen; one forum says absent on a 3/2010 N57 |
+| 13 | Terminal 15 wake-up | fekzen |
+| 16 | TD engine-speed output | fekzen |
+| 18, 23 | Pedal grounds | |
+| 19 / 20 | PT-CAN low / high | fekzen + two E9x posts |
+| 25 | "Signal, engine start" from CAS | fekzen; e90post says unused (conflict) |
+| 28, 29 | Pedal signals | |
+| 38, 39 | Pedal supplies | |
+| 10 | Electric fan activation | fekzen |
+| 1 / 9 | NOx sensor CAN | e90post only (BluePerformance?) |
+
+Power connector (8-pin, called X20002 on a forum): 2 = main relay activation, 3/5/7 = ground, 4/6/8 = KL87 from fuse F03. **No separate KL30 pin**: the DDE wakes on KL15-WUP and powers itself through the main relay (E9x N57 relay K2003a; the DDE switches the coil ground) [1][5].
+
+CAS-to-DDE: CAS3 holds the start relay and is told over a separate line (A_S_Start) that the engine electronics is ready; the start is ended over that line on a fault such as PT-CAN trouble (`listed`, BMW ST605 CAS3). Which of pins 7 and 25 is A_S_Start is unconfirmed.
+
+No A/C compressor output found on the DDE (consistent with BMW: the IHKA/JBE drive the compressor, see [13](13-air-conditioning.md)).
+
 ## Power / wake concept (`untested`)
 
 ```
-KL30 (fused) --> DDE main relay contacts --> DDE KL87 supplies, glow plug module, (EKP)
+KL30 (fused) --> DDE main relay contacts (relay, not DDE) --> DDE KL87 pins, glow plug module, (EKP)
 DDE "main relay activation" output --> relay coil  (DDE self-holds for after-run)
 CAS3 KL15 --> DDE KL15 input;  CAS3 15WUP --> DDE wake input
 PT-CAN <--> DDE
@@ -57,3 +81,4 @@ DDE never wakes (15WUP missing). Main relay chatters (bad supply, reported on fo
 2. [fekzen standalone notes](https://www.fekzen.se/standalone/)
 3. [M57N standalone PDF](https://cdn.shopify.com/s/files/1/0623/8417/7301/files/M57N_standalone.pdf?v=1732906835)
 4. [fabiosoftware EDC16 M57 pinout](https://fabiosoftware.net/bosch-edc16-bmw-m57d25tu-m57d30tu-m57d30tu2/)
+5. [e90post N57 DDE wiring post](https://www.e90post.com/forums/showthread.php?p=29738809)
