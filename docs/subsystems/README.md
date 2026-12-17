@@ -24,6 +24,7 @@ Scope note: this build keeps the genuine CAS3 and keys. Nothing in these pages c
 | 11 | [accelerator-and-fuel](11-accelerator-and-fuel.md) | Pedal and fuel pump, brief baseline |
 | 12 | [controller-allocation](12-controller-allocation.md) | Which controller does what, power front-ends, pin budgets |
 | 13 | [air-conditioning](13-air-conditioning.md) | DDE-controlled compressor, Tacoma A/C amplifier |
+| 14 | [option-no-cas](14-option-no-cas.md) | Option: drop CAS3 + JBE with the DDE/EGS immobiliser removed (not decided) |
 
 ## Overall system diagram (`untested`)
 
