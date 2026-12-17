@@ -1,6 +1,6 @@
 # To do
 
-Ordered roughly by when it blocks something. The order for proving subsystems one at a time is in [subsystems/README](subsystems/README.md#order-of-proof-one-subsystem-at-a-time).
+Ordered roughly by when it blocks something. Every test has detailed criteria in [testing](testing/README.md); log results in [testing/results](testing/results.md). The order for proving subsystems one at a time is in [subsystems/README](subsystems/README.md#order-of-proof-one-subsystem-at-a-time).
 
 ## Decisions that unblock other work
 
@@ -12,7 +12,9 @@ Ordered roughly by when it blocks something. The order for proving subsystems on
 - [x] CAS3 / JBE: **dropped** (2026-12-16). See [subsystems/14](subsystems/14-immobiliser-and-security.md).
 - [ ] Pick the flashing service for DDE7.3 and GS19D immobiliser removal; confirm both are supported; keep original backups off the repo.
 
-## Before the 2GR comes out
+## Before the 2GR comes out (testing phase A)
+
+- [ ] Run tests A-1 to A-12 in [testing/A-tacoma-in-vehicle](testing/A-tacoma-in-vehicle.md). A-1, A-3, A-5 and A-6 are the critical ones.
 
 - [ ] Log the stock Tacoma CAN bus: key on, idle, rev, warm-up, driving, A/C on and off, every gear, 2H/4H/4L, VSC off, brake, cruise. Include a run with traction control active so the torque-cut request can be found.
 - [ ] Capture the cluster's gear, 4WD and MIL behaviour while logging.
