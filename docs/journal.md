@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-16 (evening)
+
+- Targeted research on the subsystem unknowns, folded into the [subsystems](subsystems/README.md) pages. Main results (all still unverified):
+  - CAS3 is on K-CAN plus a single-wire CAS-bus and reaches the DDE/EGS through the JBE. **Decision: keep the JBE**, with the CAS3 on a private K-CAN stub. Reverses the earlier "disable JBE" plan.
+  - DDE pin analogy from the N57 EDC17CP09 (X20001 + 8-pin power, PT-CAN 19/20, no KL30 pin).
+  - E70 selector: PT-CAN is the main path, LIN redundant and not cross-checked; likely ID 0x198.
+  - A/C: on the E70 the IHKA and JBE drive the compressor control valve and the DDE only vetoes. The 35d compressor is clutched. Baseline changed to "Tacoma amplifier switches the clutch, DDE vetoes through a permit relay, XIAO #3 drives the control valve".
+  - Tacoma: 4 CAN buses, ECM on Bus 2; the 4WD ECU needs shift position N over CAN; 3rd gen TL1-TL3 table recorded.
+- Owner forked a community 3rd gen Tacoma DBC to [CAN_Decoding](https://github.com/th3cavalry/CAN_Decoding). Mapped it in [tacoma-can-map](tacoma-can-map.md). The 0x220 checksum note matches the standard Toyota checksum.
+
 ## 2026-12-16 (later)
 
 - Researched every remaining subsystem and wrote a ground-floor baseline in [subsystems](subsystems/README.md): two-bus architecture, Toyota ABS/VSC to BMW, wheel speed, 4x4 dial and ATC700, DDE, CAS3, EGS power-up, Tacoma chassis integration, brake pedal, shifter interlock, pedal and fuel, controller allocation, A/C. Everything is unverified and untested.
