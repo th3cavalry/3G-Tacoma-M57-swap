@@ -31,9 +31,26 @@
 | Terminal status on PT-CAN | 0x130 from CAS3 via JBE | gateway sends 0x130 (terminal status only, with counter/checksum) and 0x2FC if the EGS wants it |
 | DDE | paired to CAS3; A_S_Start line | immobiliser function removed; KL15 + 15WUP hardwired; CAS-related faults masked |
 | EGS | paired to CAS3 + DDE | immobiliser function removed |
-| Theft protection | BMW immobiliser + Toyota smart key | Toyota smart key only governs Tacoma power modes; BMW side has none |
+| Theft protection | BMW immobiliser + Toyota smart key | Toyota smart key only governs Tacoma power modes; BMW side has none, so add a hidden kill switch (see security note) |
 | Matches the later 8HP plan | no | yes |
 | Fault risk | CAS/JBE/K-CAN wake and partner faults | 0x130 emulation errors; missing-CAS faults in DDE and EGS |
+
+## Security note (theft protection without the CAS3)
+
+The Tacoma smart key does not protect the M57 on its own:
+- On Toyota smart-key systems the certification ECU checks the key, but the **ECM** is what blocks fuel and ignition when the ID code does not match (`listed`, Toyota immobiliser system description [8]; forum summary [9]).
+- The Toyota ECM is gone and the DDE does not listen to the certification ECU. So once the BMW immobiliser is removed, nothing on either side blocks the engine.
+- The smart key still controls the Tacoma power modes and the start button, so pressing the button without the fob does nothing. But anyone who finds the BMW KL15 / 15WUP and starter relays and jumps 12 V to them can start the engine.
+
+Options (`untested`):
+
+| Option | How | Strength | Cost |
+|---|---|---|---|
+| **Hidden kill switch (baseline)** | Concealed switch in the BMW KL15/15WUP relay coil circuit and the starter relay coil circuit | Good against casual theft; simple; no software | One more switch to remember; must not cut DDE KL30 (after-run, see [05](05-dde.md)) |
+| Key-gated relay coils | Feed the BMW KL15 relay coil from a Tacoma IG relay output that only comes on with a valid fob | Beats button-pushing | Still bypassable at the relay |
+| ESP32 gate | XIAO #3 enables KL15 and start only when it sees a valid Tacoma power-on state on CAN | Harder to defeat | Adds a failure point to starting; CAN state can be spoofed by someone determined |
+
+Baseline: hidden kill switch on the KL15/15WUP and starter relay coils, plus the key-gated coil feed. Mount the BMW relays where they are hard to reach.
 
 ## Risks and open questions
 
@@ -58,3 +75,5 @@
 5. [House of Torque 6HP loom instructions](https://house-of-torque.com/wp-content/uploads/2024/04/6hp-Loom-Instructions-V1.pdf)
 6. [BMW SBT 6-speed automatic (autorepairshq mirror)](https://manuals.autorepairshq.com/BMW/2004/530%20%28E60%29%20L6-3.0L%20%28M54%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Part%202)
 7. [HeinrichG-V12/E65_ReverseEngineering](https://github.com/HeinrichG-V12/E65_ReverseEngineering/blob/main/README.md)
+8. [Toyota engine immobiliser system with smart key (Lexus RX manual, ClubLexus)](https://clublexus.com/forums/attachments/rx-3rd-gen-2010-2015/392480d1469926458-key-not-detected-both-fobs-have-new-batteries-immo-system.pdf)
+9. [TacomaWorld engine immobilizer thread](https://tacomaworld.com/threads/engine-immobilizer-system-how-to-disable.823104)
