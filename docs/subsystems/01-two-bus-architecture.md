@@ -44,6 +44,12 @@ unless the ECM turns out to have been an end node (then the jumper replaces it).
 | CAS3 15WUP | DDE, EGS | wake | 6HP connector pin 9 = 15WUP `analogy` (E90 6HP pinout) [5] |
 | All module grounds | one star point | GND | engine block to frame to body strap |
 
+## Overseas lessons (2026-12-16, see [../overseas-swap-notes.md](../overseas-swap-notes.md))
+
+- The BMW trunk is **three wires**: CAN-H, CAN-L and the 15WUP wake line. The E70 selector only wakes on 15WUP; the DDE takes it on X20001/13 (N57 analogy).
+- Gateway rate: a 6HP26 gateway faulted the transmission at a 10 Hz queue rate and ran clean at 200 Hz (E65). Give CAN forwarding its own task, at least at each frame's native cycle time, with real counters and checksums.
+- Termination check per bus, power off: 60 ohm leave, 120 ohm add one, open add two. The CAN-X2 jumpers count.
+
 ## Gateway vs nodes
 
 - **Gateway:** periodic, cross-bus frames (DSC emulation, Tacoma meter/VSC/A/C frames, torque request).
