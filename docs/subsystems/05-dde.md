@@ -40,16 +40,16 @@ Fastest real fix: get the A-number connector views for the E70 M57 DDE from BMW 
 
 Power connector (8-pin, called X20002 on a forum): 2 = main relay activation, 3/5/7 = ground, 4/6/8 = KL87 from fuse F03. **No separate KL30 pin**: the DDE wakes on KL15-WUP and powers itself through the main relay (E9x N57 relay K2003a; the DDE switches the coil ground) [1][5].
 
-CAS-to-DDE: CAS3 holds the start relay and is told over a separate line (A_S_Start) that the engine electronics is ready; the start is ended over that line on a fault such as PT-CAN trouble (`listed`, BMW ST605 CAS3). Which of pins 7 and 25 is A_S_Start is unconfirmed.
+CAS-to-DDE lines (X20001/7, /12, /25 in the analogy table): in the E70 the CAS3 holds the start relay and talks to the DDE over A_S_Start (`listed`, BMW ST605 CAS3). **This build has no CAS3** ([06](06-power-and-start.md)): KL15 (/12) and 15WUP (/13) come from the BMW KL15 relay; /7 and /25 are left open unless the bench shows the DDE needs a start signal; CAS-related faults are masked.
 
-No A/C compressor output found on the DDE (consistent with BMW: the IHKA/JBE drive the compressor, see [13](13-air-conditioning.md)).
+No A/C compressor output found on the DDE (in the E70 the IHKA/JBE drive the compressor; neither is in this build, see [13](13-air-conditioning.md)).
 
 ## Power / wake concept (`untested`)
 
 ```
 KL30 (fused) --> DDE main relay contacts (relay, not DDE) --> DDE KL87 pins, glow plug module, (EKP)
 DDE "main relay activation" output --> relay coil  (DDE self-holds for after-run)
-CAS3 KL15 --> DDE KL15 input;  CAS3 15WUP --> DDE wake input
+BMW KL15 relay (page 06) --> DDE KL15 input (/12);  15WUP --> DDE wake input (/13)
 PT-CAN <--> DDE
 ```
 
@@ -64,7 +64,7 @@ PT-CAN <--> DDE
 | IBS / alternator | BMW alternator, BSD line | keep `untested` |
 | Vehicle speed | 0x1A0 from gateway | avoids 3F62 |
 
-Masks per repo plan: CD87, 4992, 4C03, 4BF3 (unless A/C frame is supplied), 49B8 (unless EKP kept). Fans and glow plugs stay DDE-native.
+Masks per repo plan: CD87, 4992, 4C03, 4BF3 (unless A/C frame is supplied), 49B8 (unless EKP kept), plus CAS/EWS-interface and JBE faults found on the bench. Fans and glow plugs stay DDE-native.
 
 ## Overseas lessons (2026-12-16)
 
@@ -80,7 +80,7 @@ DDE never wakes (15WUP missing). Main relay chatters (bad supply, reported on fo
 
 ## Bench tests
 
-- [ ] Bench harness: fused KL30, main relay, CAS3. Measure current at sleep, KL15 and after-run.
+- [ ] Bench harness: fused KL30, main relay, KL15/15WUP relay (no CAS3). Measure current at sleep, KL15 and after-run.
 - [ ] Read DDE faults with ISTA/INPA; match each to a module in [modules](../modules.md).
 
 ## Sources
