@@ -49,6 +49,7 @@ Full per-subsystem baseline (unverified): [docs/subsystems](docs/subsystems/READ
 | [docs/donor-pull-list.md](docs/donor-pull-list.md) | What to take out of the donor before it is scrapped, adjusted for this build |
 | [docs/how-it-works.md](docs/how-it-works.md) | How the donor start sequence, selector, transfer case, DDE and Toyota meter signals behave, and what each means for the swap |
 | [docs/subsystems/](docs/subsystems/README.md) | Ground-floor baseline for every subsystem: buses, ABS to BMW, wheel speed, 4x4/ATC700, DDE, CAS3, EGS, chassis integration, brake, interlock, pedal/fuel, controller allocation, A/C. **Wiring unverified and untested** |
+| [docs/tacoma-can-map.md](docs/tacoma-can-map.md) | 3rd gen Tacoma CAN frames from the community DBC: what the gateway must send in place of the ECM, and what it reads |
 | [docs/shifter.md](docs/shifter.md) | Rough draft of the shifter setup: retained Toyota range switch, XIAO ESP32-S3 pin plan, signals, bench checklist. **Wiring unverified and untested** |
 | [docs/e9x-bench-notes.md](docs/e9x-bench-notes.md) | What a long E9x bench-setup forum thread says about bus layout, wake-up, counters and checksums, and power faults |
 | [docs/e65-pt-can-notes.md](docs/e65-pt-can-notes.md) | E65 PT-CAN reverse-engineering repo: the 6HP26's required message list and decoded layouts |
@@ -66,6 +67,7 @@ Full per-subsystem baseline (unverified): [docs/subsystems](docs/subsystems/READ
 | [ESP32-S3-CANBUS-Gateway](https://github.com/th3cavalry/ESP32-S3-CANBUS-Gateway) | Generic CAN-to-CAN translation firmware for the Autosport Labs ESP32-CAN-X2. This swap is one profile inside it. |
 | [EDC17CP09-Swap-Library](https://github.com/th3cavalry/EDC17CP09-Swap-Library) | Which donor modules the DDE expects, what it logs when they are gone, how each is disabled or replaced |
 | [EDC17CP09-Master-XDF-Library](https://github.com/th3cavalry/EDC17CP09-Master-XDF-Library) | TunerPro XDF definitions for BMW EDC17CP09 ECUs, plus the Python XDF generator tools |
+| [CAN_Decoding](https://github.com/th3cavalry/CAN_Decoding) | Fork of a community 3rd gen Tacoma HS-CAN DBC |
 | [Tacoma-ATC700-Standalone](https://github.com/th3cavalry/Tacoma-ATC700-Standalone) | Transfer-case controller firmware draft (XIAO) |
 
 The gateway and swap library are written to be useful for other people's swaps. This repo is the opposite: it is specific to this truck and tracks everything, including the parts that don't belong in the generic repos.
