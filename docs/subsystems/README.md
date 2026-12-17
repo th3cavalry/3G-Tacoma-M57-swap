@@ -39,8 +39,8 @@ Scope note: this build keeps the genuine CAS3 and keys. Nothing in these pages c
                                       |  ESP32-CAN-X2    |                   +-- XIAO #1 shifter / GWS node
                                       |  GATEWAY         |                   +-- XIAO #2 transfer-case node
                                       +--------+---------+                   +-- (XIAO #4 bench sniffer)
-                                               | one-way UART (optional)          (JBE kept on bench at
-                                      +--------+---------+                         first, see page 01)
+                                               | one-way UART (optional)          +-- JBE (kept; CAS3 on its
+                                      +--------+---------+                         private K-CAN, page 01)
                                       | T-Beam Supreme   |  logger / GPS / LoRa telemetry, NOT in control path
                                       +------------------+
  Hard-wired, no ESP32 in the path: Toyota stop-lamp switch -> DDE brake + brake-test inputs; CAS3 KL50 -> starter relay.
@@ -74,10 +74,23 @@ Scope note: this build keeps the genuine CAS3 and keys. Nothing in these pages c
 10. VSC/TRAC torque reduction to the DDE (0x0B6).
 11. Telemetry and logging.
 
-## Biggest unknowns
+## Answered by targeted research (2026-12-16, still unverified)
 
-- Which bus carries CAS3-to-DDE/EGS traffic, and whether the JBE has to stay (page 01, 06).
-- DDE7.3 connector pinout (page 05).
-- VGSG / ATC700 connector pinouts and counts (page 04).
-- Every Tacoma ECM-to-other-ECU frame (pages 02, 08, 13).
-- Whether the donor A/C compressor is clutched or a clutchless variable unit (page 13).
+- CAS3 is on K-CAN + CAS-bus, not PT-CAN; it reaches the DDE/EGS through the JBE. **The JBE stays**, on a private K-CAN stub with the CAS3 (pages 01, 06).
+- DDE pin analogy (N57 EDC17CP09): X20001 40-pin + 8-pin power, PT-CAN 19/20, no KL30 pin (page 05).
+- E70 selector: PT-CAN main path, LIN redundant, no cross-check; likely 0x198 (pages 07, 10).
+- A/C: on the E70 the IHKA/JBE drive the compressor control valve and the DDE only vetoes; the 35d compressor is clutched (page 13).
+- 3rd gen Tacoma CAN: 4 buses, ECM on Bus 2; community DBC mapped in [../tacoma-can-map.md](../tacoma-can-map.md) (pages 02, 04, 08).
+- Tacoma 4WD ECU needs "shift position N" over CAN (likely 0x3BC); 3rd gen TL1/TL2/TL3 table found (page 04).
+
+## Still unknown (bench measurements)
+
+- Exact E70 35d DDE7.3 pins and A_S_Start pin.
+- GS19D connector (E9x 16-pin vs E65 two-PT-CAN-pair conflict).
+- E70 0x198 and EGS display frame layouts, counters, LIN IDs.
+- JBE needs on K-CAN; VGSG/EKPS PT-CAN membership.
+- BMW brake switch contact logic; pedal track voltages.
+- VGSG/ATC700 connectors, motor current, Hall resolution, resistor value, DSC-to-VGSG frame.
+- Tacoma TRAC torque request frame, checksum confirmation, Central Gateway reaction to a missing ECM.
+- Whether the Tacoma certification ECU gives STAR with no ECM (do not defeat it).
+- Tacoma A/C lock-sensor waveform.
