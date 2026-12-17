@@ -2,10 +2,16 @@
 
 Newest first.
 
+## 2026-12-16 (late night)
+
+- **Decision: no CAS3.** Keeping it meant keeping the JBE and a private K-CAN stub; too much hassle. CAS3, JBE and K-CAN are dropped. The DDE and EGS get their immobiliser function removed by a flashing service (not documented here), with original flash backups kept off the repo.
+- Reworked the repo around it: new [subsystems/06](subsystems/06-power-and-start.md) (KL15/15WUP relay from Tacoma IG, Tacoma STAR through an EGS P/N interlock to the BMW starter, gateway 0x130 terminal status if needed) and [subsystems/14](subsystems/14-immobiliser-and-security.md) (decision, requirements, hidden kill switch + key-gated relay coils). Removed the old CAS3 and no-CAS option pages. Updated pages 01, 05, 07, 08, 09, 12, 13, the subsystems index, README, modules and to-do.
+- Security: the Tacoma ECM did the Toyota fuel/ignition blocking, so with it gone the smart key only controls Tacoma power modes. Baseline protection is a hidden kill switch on the BMW KL15/15WUP and starter relay coils, plus coils fed from a fob-gated Tacoma IG output.
+
 ## 2026-12-16 (night)
 
 - Researched overseas M57 swaps; condensed in [overseas-swap-notes](overseas-swap-notes.md). Added to the subsystem pages: 15WUP is part of the BMW trunk, gateway loop rate (10 Hz faulted a 6HP26, 200 Hz fixed it), DDE after-run (do not cut KL30; kill switch on KL15), BMW dual brake-switch logic, reverse lamps from CAN, real E70 GWS as a fallback, ignition-relay fuel pump.
-- Owner asked what happens without the CAS3, with the immobiliser removed in the DDE and EGS. Comparison written in [subsystems/14](subsystems/14-option-no-cas.md). Not decided; plan is to bench both. How the removal is done is not documented in this repo.
+- Owner asked what happens without the CAS3, with the immobiliser removed in the DDE and EGS. Comparison written in [subsystems/14](subsystems/14-immobiliser-and-security.md). Not decided; plan is to bench both. How the removal is done is not documented in this repo.
 
 ## 2026-12-16 (evening)
 
