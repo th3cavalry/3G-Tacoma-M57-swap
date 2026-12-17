@@ -18,7 +18,8 @@ Replace everything the removed 2GR ECM did for the rest of the truck, and fit th
 | SP1 / speedometer | skid ECU, not ECM | nothing to do | `listed` ([03](03-wheel-speed.md)) |
 | Stop lamp inputs STP (E13-16), ST1- (E13-15) | hard wire | reuse at the ECM connector for the brake chain ([09](09-brake-pedal.md)) | `listed` [5] |
 | Speed pulse in (E13-24 SPD) | from meter | unused | `listed` |
-| Starter | smart key STAR -> ST relay | CAS3 KL50 -> BMW starter ([06](06-cas3.md)) | `untested` |
+| Starter | smart key STAR -> ST relay (through AC60 park/neutral switch) | STAR -> EGS P/N interlock relay -> BMW starter relay ([06](06-power-and-start.md)) | `untested` |
+| Ignition for BMW side | (n/a) | Tacoma IG -> kill switch -> BMW KL15/15WUP relay ([06](06-power-and-start.md), [14](14-immobiliser-and-security.md)) | `untested` |
 | MIL | CAN to meter | gateway maps DDE fault state to MIL | `untested` |
 
 ## Harness practice (`untested`)
