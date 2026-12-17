@@ -14,6 +14,8 @@
 - Decision still open (see [todo](../todo.md)).
 - If the BMW EKP is kept: it sits on PT-CAN and supplies 0x335. On an E9x it carried a PT-CAN terminator (`analogy`); ohm it and plan termination around it ([01](01-two-bus-architecture.md)).
 - If dropped: mask 49B8 and drive the Bosch 044 pumps from a DDE-switched relay.
+- Overseas practice (House of Torque, MW Machines): an ignition-relay pump is simpler and one less failure point; DDE6-era CAN pump modules often are not used. Suggested start: ignition relay + 49B8 mask, try the EKP later.
+- Pedal: EDC17CP09/CP45 analogy pins 29/18/38/28/23/39 to pedal pins 6/1/5/4/2/3 (Fekzen). Builders mount the BMW pedal sensor on the host throttle assembly (Fusion Fab adaptor).
 
 ## Bench tests
 
