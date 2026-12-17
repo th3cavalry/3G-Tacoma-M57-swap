@@ -15,7 +15,7 @@
 | ESP32-CAN-X2 | Gateway: Toyota <-> BMW translation, "DSC" frames, Tacoma meter/VSC/A/C frames | CAN1 TWAI = Tacoma; CAN2 MCP2515 = BMW PT-CAN | none critical | 12 V on JST-PH (board rated 6-20 V nominal, 40 V max) |
 | XIAO #1 | Shifter / GWS ([../shifter.md](../shifter.md)) | PT-CAN via SN65HVD230 | P/R/N/D, S/+/-, shift-lock MOSFET | KL15 via buck |
 | XIAO #2 | Transfer case ([04](04-4x4-and-atc700.md)) | PT-CAN | BTS7960, current sense, 2 Hall, dial tap, 5 open-collector, 2 opto | KL30 + self-hold (for the post-ignition-off reference run) |
-| XIAO #3 | Tacoma I/O: start bridge to CAS3, brake monitor, A/C lock-sensor pulse ([13](13-air-conditioning.md)) | Tacoma CAN listen, or none | optos, 2 small relays, 1 pulse output | Tacoma IG1/ACC via buck |
+| XIAO #3 | Tacoma I/O: KL15/start sensing and optional start gate ([06](06-power-and-start.md)), brake monitor, A/C lock-sensor pulse and control valve PWM ([13](13-air-conditioning.md)) | Tacoma CAN listen, or none | optos, 2 small relays, 1 pulse output | Tacoma IG1/ACC via buck |
 | XIAO #4 | Bench sniffer / injector, later spare | either | - | USB |
 | XIAO #5 | Hot spare, pre-flashed with #1/#2 images | - | - | - |
 | T-Beam Supreme | Logging, GPS speed reference, LoRa telemetry | none, or listen-only | GPS, SD | own battery/USB |
