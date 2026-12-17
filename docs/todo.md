@@ -1,40 +1,45 @@
 # To do
 
-Ordered roughly by when it blocks something.
+Ordered roughly by when it blocks something. The order for proving subsystems one at a time is in [subsystems/README](subsystems/README.md#order-of-proof-one-subsystem-at-a-time).
 
 ## Decisions that unblock other work
 
 - [ ] Fueling: keep the BMW fuel pump module (EKP) to control the Bosch 044 pump, or drop it and handle fault 49B8 another way.
-- [ ] Accelerator pedal: change the DDE firmware to accept the Toyota pedal (preferred in the notes), or finish and build the signal-conditioner board.
+- [ ] Accelerator pedal: mount the BMW pedal (subsystems baseline), change the DDE firmware to accept the Toyota pedal, or build the signal-conditioner board.
 - [ ] Which of the two drivetrains is for install and which is for the bench.
-- [ ] Transfer case: replace the VGSG with our own motor driver, or keep it and have an ESP32 play the DSC (see [how-it-works](how-it-works.md)).
+- [ ] Transfer case: replace the VGSG with our own motor driver, or keep it and have an ESP32 play the DSC (see [how-it-works](how-it-works.md), [subsystems/04](subsystems/04-4x4-and-atc700.md)).
+- [ ] 4WD: keep the Tacoma 4WD ECU and emulate its transfer actuator (baseline), or remove it.
+- [ ] JBE: keep in the truck or not, decided by the bench test in [subsystems/01](subsystems/01-two-bus-architecture.md).
 
 ## Before the 2GR comes out
 
-- [ ] Log the stock Tacoma CAN bus: key on, idle, warm-up, driving. Include a run with traction control active so the torque-cut request can be found.
+- [ ] Log the stock Tacoma CAN bus: key on, idle, rev, warm-up, driving, A/C on and off, every gear, 2H/4H/4L, VSC off, brake, cruise. Include a run with traction control active so the torque-cut request can be found.
 - [ ] Capture the cluster's gear, 4WD and MIL behaviour while logging.
 - [ ] Note the bitrate and tap point on the Tacoma bus.
-- [ ] Note how the Tacoma push-button start behaves (IG1, IG2, ST) so it can drive the BMW wake-up and starter.
-- [ ] Identify the Toyota shifter's outputs before it is disconnected: confirm hall sensors (or whatever it uses), connector pinout, supply voltage, signal type (analog, digital or PWM), and the value for each of P, R, N, D, Sport and +/-.
+- [ ] Note how the Tacoma push-button start behaves (ACC, IG1, IG2, STAR) so it can drive the CAS3 start request.
+- [ ] Identify the Toyota shifter's outputs before it is disconnected (see [shifter](shifter.md) bench checklist), including the range-switch unplug test.
 - [ ] Measure the Tacoma pedal's VPA and VPA2 at rest and full travel.
-- [ ] Scope the signals the meter and A/C amplifier get from the ECM: engine-speed square wave, SP1 vehicle speed. Note which ECM outputs the cluster needs to stop complaining.
+- [ ] Scope the A/C compressor lock sensor at idle and 2,000 rpm.
+- [ ] Unplug the ECM with the truck intact and read codes in every Toyota module.
+- [ ] Confirm STP and ST1- at the ECM connector.
 
 ## Bench: DDE and transmission
 
-- [ ] Bench-boot the 6HP28 controller with only CAS and DDE. Record every complaint.
-- [ ] Bench-boot the DDE with only CAS and the transmission controller. List every fault and match to a module.
+- [ ] Bench-boot CAS3 + DDE + 6HP28 controller + JBE, then without the JBE. Record every complaint.
 - [ ] Work out what the DDE fault class values mean (compare codes with known behaviour, change one class byte on a bench DDE, watch fault memory).
 - [ ] Confirm which E70 frames the DDE needs (0x0AA, 0x1D0 first) and whether 0x130 and 0x1A0 need checksums.
-- [ ] Verify the PT-CAN termination plan with a multimeter (about 60 ohm).
-- [ ] Wire and test terminal 15 wake-up from the Tacoma IG2 on the bench.
-- [ ] Find the path between CAS and DDE with the JBE missing (CAS bus / K-CAN / PT-CAN) and what has to replace it.
+- [ ] Terminate the bench PT-CAN with two 120 ohm resistors (DSC and EMF, which hold them in the car, are gone); verify about 60 ohm.
+- [ ] Wire and test the CAS3 start bridge and KL15 / 15WUP timing on the bench.
+- [ ] Find the path between CAS and DDE/EGS (CAS bus / K-CAN / PT-CAN) and what has to replace the JBE if it goes.
 - [ ] Test whether the 6HP28 EGS accepts selector input over PT-CAN alone (the real lever also uses LIN).
 - [ ] Capture the EGS display/gearbox-data frames and the selector frames with a donor lever, if one can be borrowed, to confirm 0x192/0x198/0x1D2.
 - [ ] Capture the DSC-to-transfer-case frame on a donor car, if the transfer-case-keeps-VGSG option is considered.
+- [ ] Count and photograph VGSG / ATC700 connectors (9/6/18-pin vs two 8-pin conflict).
+- [ ] Find the DDE7.3 pinout (connector views for the E70 M57 DDE) and ohm the donor harness.
 
 ## Module decisions
 
-- [ ] A/C: use the Tacoma A/C, or drive the compressor clutch from the DDE.
+- [ ] A/C: DDE controls the compressor (decided). Still to find: donor compressor type, DDE compressor output, lock-sensor emulation ([subsystems/13](subsystems/13-air-conditioning.md)).
 - [ ] Cruise control: on the DDE (needs the stalk translated to 0x194) or none.
 - [ ] ACSM and EMF: confirm what, if anything, depends on them.
 - [ ] What else the DDE takes from the JBE: brake lamp, alternator load, fuel level.
@@ -43,10 +48,11 @@ Ordered roughly by when it blocks something.
 
 - [ ] Fill in the Tacoma/BMW gateway profile from the logs.
 - [ ] Build the frames the BMW side needs from Toyota ABS/VSC: wheel speeds, vehicle speed, DSC status, torque demand.
-- [ ] Build the Toyota gear frame for the cluster from transmission data.
-- [ ] Generate the Toyota-side analog outputs the cluster/A/C amplifier need (RPM square wave, SP1 speed).
-- [ ] Shifter ESP32: read the Toyota shifter, map positions to BMW selector frames, report what the driver asked for and let the EGS enforce interlocks, keep counters/CRC correct, debouncing, Sport and +/- bump shifts; verify frames 0x192 and 0x198 on an E70 (log the selector on a bench or donor car if possible).
-- [ ] Transfer-case controller: wheel-slip detection and PID clutch-pack control for the ATC700; motor H-bridge with current sensing, motor Hall input, reference run at shutdown; 2WD / 4H / 4L dial.
+- [ ] Build the Toyota frames the meter, skid ECU, 4WD ECU and A/C amplifier need from DDE/EGS data (engine speed, coolant, torque, throttle, shift position, MIL).
+- [ ] Shifter ESP32 (XIAO #1): see [shifter](shifter.md) and [subsystems/10](subsystems/10-shifter-brake-interlock.md).
+- [ ] Transfer-case controller (XIAO #2): see [subsystems/04](subsystems/04-4x4-and-atc700.md); switch to native TWAI, 3.3 V current sensor, add an I/O expander.
+- [ ] Tacoma I/O node (XIAO #3): start bridge, brake monitor, A/C lock pulse.
+- [ ] Automotive power front-end for each XIAO ([subsystems/12](subsystems/12-controller-allocation.md)).
 - [ ] Run `pio run` on the gateway for the first time on real hardware.
 
 ## DDE calibration
@@ -64,8 +70,10 @@ Ordered roughly by when it blocks something.
 - [ ] Custom downpipe clearing firewall, frame rail and front driveshaft.
 - [ ] Intercooler.
 - [ ] Cooling upgrades.
+- [ ] ATF cooler with thermostat for the 6HP28.
+- [ ] Remote-mount bracket for the Toyota range switch on the shift cable.
 - [ ] M57 pre-swap maintenance.
-- [ ] Wiring harness for the standalone DDE.
+- [ ] Wiring harness for the standalone DDE, BMW fuse/relay box, ECM-connector pigtail ([subsystems/08](subsystems/08-tacoma-chassis-integration.md)).
 
 ## Housekeeping
 
@@ -73,3 +81,4 @@ Ordered roughly by when it blocks something.
 - [ ] Check that the swap XDF actually exists in EDC17CP09-Master-XDF-Library.
 - [ ] Paste the missing future-phase / deferred-upgrades section of the Gemini export, if it exists, into the manifest.
 - [ ] Update [can-reference](can-reference.md) with the frames noted in [how-it-works](how-it-works.md) once bench-verified.
+- [ ] Fix [how-it-works](how-it-works.md) section 6 (SP1 comes from the skid ECU; A/C engine speed is over CAN).
