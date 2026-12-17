@@ -17,9 +17,9 @@ Single place to track everything about putting a BMW M57 diesel drivetrain from 
 | Transfer case | BMW ATC700, controlled by an ESP32 |
 | Shifter | Toyota shifter read by an ESP32 that emulates the BMW side for the transmission controller |
 | Fuel | Undecided. Option: keep the BMW fuel pump module and have it control the external Bosch 044 pump |
-| Starting | Tacoma push-button start kept as the driver's control. The genuine CAS3 produces KL15 / 15WUP / KL50; the Tacoma start request is bridged to the CAS3 button input (see [docs/subsystems/06-cas3.md](docs/subsystems/06-cas3.md)) |
+| Starting | Tacoma push-button start kept. **No CAS3**: Tacoma IG drives the BMW KL15/15WUP relay and the Tacoma STAR output drives the BMW starter through an EGS P/N interlock, both behind a hidden kill switch (see [docs/subsystems/06-power-and-start.md](docs/subsystems/06-power-and-start.md)) |
 | A/C | Tacoma manual controls kept; DDE to control the compressor (see [docs/subsystems/13-air-conditioning.md](docs/subsystems/13-air-conditioning.md)) |
-| Kept from donor | DDE, engine, 6HP28 + controller, transfer case, CAS3 and keys (all from the same donor, married) |
+| Kept from donor | DDE, engine, 6HP28 + controller, transfer case. **CAS3, JBE and keys not used**: immobiliser removed in the DDE and EGS (see [docs/subsystems/14-immobiliser-and-security.md](docs/subsystems/14-immobiliser-and-security.md)) |
 | Use | Off-road only (Baja / trophy sand dune race truck), but it should still be comfortable, so NVH matters in the mount and driveline choices |
 
 ## Architecture
@@ -31,12 +31,12 @@ The Tacoma network stays as it is, minus the ECM. The BMW parts get their own CA
  ----------------                                      -----------------------------
  DDE7.3 (EDC17CP09) --+                                 Instrument cluster
  6HP28 controller  ---+                                 ABS / VSC
- CAS3  ---------------+-- [ ESP32-CAN-X2 gateway ] --   Body modules
+ (EKP, optional) -----+-- [ ESP32-CAN-X2 gateway ] --   Body modules
  Shifter ESP32  ------+
  Transfer-case ESP32 -+
 ```
 
-Rule for every BMW module that is no longer in the truck: **emulate it** (the gateway or an ESP32 sends what the DDE/transmission expects) or **ignore it** (its CAN timeout/fault is neutralised in the DDE). The DDE can be modified, so most body modules are ignored. The transmission controller and CAS are not modified, so anything they need has to be supplied.
+Rule for every BMW module that is no longer in the truck: **emulate it** (the gateway or an ESP32 sends what the DDE/transmission expects) or **ignore it** (its CAN timeout/fault is neutralised in the DDE). The DDE can be modified, so most body modules are ignored. The transmission controller's logic is not modified (only its immobiliser function is removed), so anything it needs has to be supplied.
 
 Full per-subsystem baseline (unverified): [docs/subsystems](docs/subsystems/README.md).
 
