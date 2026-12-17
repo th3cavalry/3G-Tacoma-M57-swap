@@ -14,6 +14,14 @@ One Toyota stop-lamp switch feeds everything on the BMW side that needs brake st
 | Skid ECU reads STP (S1-7) and STP2 (S1-45) on the hydraulic-booster version; stop lamps run through a STOP relay the skid ECU controls (STPO) | `listed` | [2] |
 | BMW diesel logic: brake-light switch closed (to ground) when pedal not pressed; brake-light test switch closed (to B+) when pressed | `analogy` / `unconfirmed` (DDE5 harness supplier) | [3] |
 
+### Targeted findings (2026-12-16)
+
+- E70 CAS3 takes the brake-light switch on KL54 and KL54T (`listed`, BMW ST605 CAS3). So the CAS3 needs a **hard-wired** brake input for push-button start.
+- The DDE takes brake light and brake light test hard-wired (N57 analogy X20001/3 and /11, see [05](05-dde.md)).
+- LSE90 swap notes wire the DME brake-light pin to the wire going to CAS pin 41 (`unconfirmed` for E70) [4].
+- NO/NC logic and voltage levels of the BMW pair: not found; measure the donor switch.
+- Tacoma CAN carries brake state from the skid ECU: 0x226 BRAKE_PRESSED and 0x220 BRK1/BRK2 (`dbc`, [../tacoma-can-map.md](../tacoma-can-map.md)). Useful as a monitor, not as the DDE/CAS source.
+
 ## Consumers
 
 | Consumer | How it gets brake state |
@@ -21,7 +29,7 @@ One Toyota stop-lamp switch feeds everything on the BMW side that needs brake st
 | DDE | hard-wired, both channels |
 | EGS | via DDE CAN 0x0A8 (`dbc`) |
 | Shifter node (shift lock) | via 0x0A8, optional backup from XIAO #3 ([10](10-shifter-brake-interlock.md)) |
-| CAS3 | may need a brake input to start; pin unknown ([06](06-cas3.md)) |
+| CAS3 | hard-wired KL54 / KL54T ([06](06-cas3.md)) |
 | Toyota stop lamps, skid ECU | unchanged |
 
 ## Concept (`untested`)
@@ -30,7 +38,7 @@ One Toyota stop-lamp switch feeds everything on the BMW side that needs brake st
 Toyota STP (NO, +12 V on brake)    --> DDE "brake light test" input (direct, maybe via diode)
 Toyota ST1- (NC, +12 V released)   --> NPN/opto inverter --> DDE "brake light" input (to GND when released)
 Both lines --> 2 optos --> XIAO#3 (monitor + plausibility log)
-CAS3 brake input (if needed) --> from STP via diode or small relay
+CAS3 KL54 / KL54T --> from STP / ST1- via diode or small relay (levels TBD)
 Do NOT tap the lamp side of the STOP relay (it is skid-ECU controlled)
 ```
 
@@ -51,3 +59,4 @@ DDE brake plausibility fault (limp, no cruise). Back-feeding into the Toyota ECU
 1. [ttguide cruise ECM terminals (2GR)](https://www.ttguide.net/terminals_of_ecu-1126.html)
 2. [ttguide skid control ECU terminals](https://www.ttguide.net/terminals-of-ecu-541.html)
 3. [House of Torque DDE5 harness instructions](https://house-of-torque.com/wp-content/uploads/2025/01/Installation-Instructions-Harness-DDE5-WA-v7.pdf)
+4. [LSE90 swap wiring information](https://lse90.com/blogs/documentation/lse90-com-swap-wiring-information)
