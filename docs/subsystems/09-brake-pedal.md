@@ -22,6 +22,14 @@ One Toyota stop-lamp switch feeds everything on the BMW side that needs brake st
 - NO/NC logic and voltage levels of the BMW pair: not found; measure the donor switch.
 - Tacoma CAN carries brake state from the skid ECU: 0x226 BRAKE_PRESSED and 0x220 BRK1/BRK2 (`dbc`, [../tacoma-can-map.md](../tacoma-can-map.md)). Useful as a monitor, not as the DDE/CAS source.
 
+### BMW dual-switch logic (House of Torque DDE5, `listed`; DDE7.3 `analogy`)
+
+- Brake light switch (NC): closed to ground with the pedal released, open when pressed.
+- Brake light test switch (NO): open when released, closed to +12 V when pressed.
+- BMW switch pins: 1 = 12 V, 2 = ground, 3 = test switch, 4 = brake light switch.
+- Options: fit a genuine BMW switch on the Tacoma pedal alongside the Toyota one, or a converter fed from Toyota STP.
+- Wrong wiring here can show up as "won't shift out of P", since the EGS likely takes brake state from DDE 0x0A8.
+
 ## Consumers
 
 | Consumer | How it gets brake state |
