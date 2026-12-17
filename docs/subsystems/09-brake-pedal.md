@@ -16,7 +16,7 @@ One Toyota stop-lamp switch feeds everything on the BMW side that needs brake st
 
 ### Targeted findings (2026-12-16)
 
-- E70 CAS3 takes the brake-light switch on KL54 and KL54T (`listed`, BMW ST605 CAS3). So the CAS3 needs a **hard-wired** brake input for push-button start.
+- E70 CAS3 takes the brake-light switch on KL54 and KL54T (`listed`, BMW ST605 CAS3). **No CAS3 in this build**, so that consumer is gone; the Tacoma certification ECU keeps reading its own stop-lamp switch for start.
 - The DDE takes brake light and brake light test hard-wired (N57 analogy X20001/3 and /11, see [05](05-dde.md)).
 - LSE90 swap notes wire the DME brake-light pin to the wire going to CAS pin 41 (`unconfirmed` for E70) [4].
 - NO/NC logic and voltage levels of the BMW pair: not found; measure the donor switch.
@@ -37,7 +37,6 @@ One Toyota stop-lamp switch feeds everything on the BMW side that needs brake st
 | DDE | hard-wired, both channels |
 | EGS | via DDE CAN 0x0A8 (`dbc`) |
 | Shifter node (shift lock) | via 0x0A8, optional backup from XIAO #3 ([10](10-shifter-brake-interlock.md)) |
-| CAS3 | hard-wired KL54 / KL54T ([06](06-cas3.md)) |
 | Toyota stop lamps, skid ECU | unchanged |
 
 ## Concept (`untested`)
@@ -46,7 +45,6 @@ One Toyota stop-lamp switch feeds everything on the BMW side that needs brake st
 Toyota STP (NO, +12 V on brake)    --> DDE "brake light test" input (direct, maybe via diode)
 Toyota ST1- (NC, +12 V released)   --> NPN/opto inverter --> DDE "brake light" input (to GND when released)
 Both lines --> 2 optos --> XIAO#3 (monitor + plausibility log)
-CAS3 KL54 / KL54T --> from STP / ST1- via diode or small relay (levels TBD)
 Do NOT tap the lamp side of the STOP relay (it is skid-ECU controlled)
 ```
 
