@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-16 (night)
+
+- Researched overseas M57 swaps; condensed in [overseas-swap-notes](overseas-swap-notes.md). Added to the subsystem pages: 15WUP is part of the BMW trunk, gateway loop rate (10 Hz faulted a 6HP26, 200 Hz fixed it), DDE after-run (do not cut KL30; kill switch on KL15), BMW dual brake-switch logic, reverse lamps from CAN, real E70 GWS as a fallback, ignition-relay fuel pump.
+- Owner asked what happens without the CAS3, with the immobiliser removed in the DDE and EGS. Comparison written in [subsystems/14](subsystems/14-option-no-cas.md). Not decided; plan is to bench both. How the removal is done is not documented in this repo.
+
 ## 2026-12-16 (evening)
 
 - Targeted research on the subsystem unknowns, folded into the [subsystems](subsystems/README.md) pages. Main results (all still unverified):
