@@ -66,6 +66,14 @@ PT-CAN <--> DDE
 
 Masks per repo plan: CD87, 4992, 4C03, 4BF3 (unless A/C frame is supplied), 49B8 (unless EKP kept). Fans and glow plugs stay DDE-native.
 
+## Overseas lessons (2026-12-16)
+
+- After-run: the DDE holds its main relay roughly 15-30 s after KL15 off (House of Torque, DDE4-6). Never cut DDE KL30 while it is awake; put the race kill switch on KL15 and the starter path.
+- Wire sizes (BMW): 6.0 mm2 main-relay feed, 2.5 mm2 ECU supplies.
+- Oil lamp: wire to the pressure switch directly. No charge-lamp output on DDE5/6; expect the same on DDE7.3, so show battery voltage on the Tacoma meter or a gauge.
+- First harness check (House of Torque, M57N): with ignition on, MAF pin 1 and turbo actuator pin 1 should have 12 V.
+- Fekzen pin 10 (fan) conflicts with an e90post sheet (fan cut-out relay); pin 1 is NOx CAN on one source. The US 35d has NOx sensors, so check pin 1 on the donor.
+
 ## Failure modes
 
 DDE never wakes (15WUP missing). Main relay chatters (bad supply, reported on forums `unconfirmed`). Brake plausibility fault (limp, no cruise).
