@@ -1,0 +1,53 @@
+# 09 Brake pedal
+
+> **WIRING HAS NOT BEEN VERIFIED OR TESTED.** Rough baseline only. Bench test before use. Status words: see [README](README.md).
+
+## Goal
+
+One Toyota stop-lamp switch feeds everything on the BMW side that needs brake state, without disturbing the Toyota stop lamps or skid ECU.
+
+## Findings
+
+| Claim | Status | Source |
+|---|---|---|
+| Tacoma stop-lamp switch has two contacts: STP (E13-16) reads 11-14 V when pressed; ST1- (E13-15) reads 11-14 V released, below 1 V pressed | `listed` | ttguide cruise ECM terminals [1] |
+| Skid ECU reads STP (S1-7) and STP2 (S1-45) on the hydraulic-booster version; stop lamps run through a STOP relay the skid ECU controls (STPO) | `listed` | [2] |
+| BMW diesel logic: brake-light switch closed (to ground) when pedal not pressed; brake-light test switch closed (to B+) when pressed | `analogy` / `unconfirmed` (DDE5 harness supplier) | [3] |
+
+## Consumers
+
+| Consumer | How it gets brake state |
+|---|---|
+| DDE | hard-wired, both channels |
+| EGS | via DDE CAN 0x0A8 (`dbc`) |
+| Shifter node (shift lock) | via 0x0A8, optional backup from XIAO #3 ([10](10-shifter-brake-interlock.md)) |
+| CAS3 | may need a brake input to start; pin unknown ([06](06-cas3.md)) |
+| Toyota stop lamps, skid ECU | unchanged |
+
+## Concept (`untested`)
+
+```
+Toyota STP (NO, +12 V on brake)    --> DDE "brake light test" input (direct, maybe via diode)
+Toyota ST1- (NC, +12 V released)   --> NPN/opto inverter --> DDE "brake light" input (to GND when released)
+Both lines --> 2 optos --> XIAO#3 (monitor + plausibility log)
+CAS3 brake input (if needed) --> from STP via diode or small relay
+Do NOT tap the lamp side of the STOP relay (it is skid-ECU controlled)
+```
+
+One switch with two independent contacts keeps the DDE plausibility check meaningful. Optos keep the ESP32s out of the path.
+
+## Failure modes
+
+DDE brake plausibility fault (limp, no cruise). Back-feeding into the Toyota ECU-side wiring. Brake signal lost to the shifter node (lever stays locked, by design).
+
+## Bench tests
+
+- [ ] Confirm STP and ST1- behaviour at the old ECM connector with a meter.
+- [ ] Scope both DDE inputs during slow pedal travel; check the crossover window.
+- [ ] DDE live data shows both states; no plausibility fault.
+
+## Sources
+
+1. [ttguide cruise ECM terminals (2GR)](https://www.ttguide.net/terminals_of_ecu-1126.html)
+2. [ttguide skid control ECU terminals](https://www.ttguide.net/terminals-of-ecu-541.html)
+3. [House of Torque DDE5 harness instructions](https://house-of-torque.com/wp-content/uploads/2025/01/Installation-Instructions-Harness-DDE5-WA-v7.pdf)
