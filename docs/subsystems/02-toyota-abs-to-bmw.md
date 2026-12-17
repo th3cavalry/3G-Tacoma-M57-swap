@@ -14,7 +14,13 @@
 - The skid ECU's data list includes "Real Engine Torque", "TRC Engine Ctrl Status", "EFI Communication Open" and "EFI Communication Invalid" [3], so it detects a missing or invalid ECM.
 - With the ECM lost, the meter treats ECM signals as 0, lights the coolant temperature warning, and U0100 is logged [4].
 
-## Toyota frames (`analogy`: opendbc, other Toyotas; no 3rd gen Tacoma DBC exists)
+## Update 2026-12-16: 3rd gen Tacoma DBC
+
+A community DBC for the 3rd gen Tacoma now exists. The full frame map, including what the gateway must send in place of the ECM (0x1C4 RPM, 0x2C1 torque/pedal, 0x3BC gear, 0x3BB coolant, network-management frames) and what it reads (0x0AA, 0x0B4, 0x226, 0x220 TRCACT), is in [../tacoma-can-map.md](../tacoma-can-map.md). The opendbc IDs below match it for wheel speeds, speed and RPM. The TRAC torque-reduction request value is still not decoded.
+
+One forum case (3rd gen Tacoma with a Chevy 350 and the engine harness removed) reported the ABS falling back to basic hydraulic braking, explained as missing ECM throttle/rpm/torque data [9]. No commercial 3rd gen Tacoma ECM CAN emulator was found.
+
+## Toyota frames (`analogy`: opendbc, other Toyotas)
 
 | ID | Name | Content | Source |
 |---|---|---|---|
@@ -83,3 +89,4 @@ Frozen wheel speed while moving (EGS picks wrong gear): stale data must lead to 
 6. [opendbc Toyota nodsu DBC (fork)](https://github.com/BogGyver/opendbc/blob/tesla_unity_dev/toyota_nodsu_pt_generated.dbc)
 7. [Cluster bench jig repo](https://github.com/drenchew/Cluster)
 8. [e90post GS19D fault log](https://www.e90post.com/forums/showthread.php?p=27915228)
+9. [TacomaWorld Gen 3 Tacoma Chevy 350 swap](https://www.tacomaworld.com/threads/gen-3-tacoma-chevy-350-swap.861496/)
