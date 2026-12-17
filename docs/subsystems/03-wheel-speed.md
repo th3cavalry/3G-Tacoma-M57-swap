@@ -18,6 +18,8 @@ Get wheel and vehicle speed to every consumer without touching the wheel-speed s
 | The speedometer itself is driven over CAN from the skid control ECU | `listed` | [5] |
 | The ECM only *received* speed (E13-24 SPD) from the meter; nothing to reproduce | `listed` | [6] |
 
+Update 2026-12-16: the skid ECU sends wheel speed to the meter by serial communication, not CAN, and sends wheel speed, vehicle speed and a status flag to the 4WD ECU over CAN ([ttguide VSC diagram](https://www.ttguide.net/system-diagram-617.html), [4WD diagram](https://www.ttguide.net/system-diagram-1466.html)). The Tacoma DBC confirms 0x0AA wheel speeds and 0x0B4 speed, plus 0x232 per-wheel pulse counters ([../tacoma-can-map.md](../tacoma-can-map.md)).
+
 This corrects [how-it-works](../how-it-works.md) section 6, which assumed the ECM supplied SP1.
 
 ## Baseline
