@@ -32,6 +32,11 @@ Without the CAS3, something else has to do its jobs:
 | Tacoma STAR stops after the engine is above 500 rpm for 500 ms | `listed` | [6] |
 | Tacoma start requires P/N + brake | `listed` | [7] |
 
+## Certification ECU needs (research 2026-12-16, see [../gateway-frame-plan.md](../gateway-frame-plan.md))
+
+- The certification ECU compares engine speed on CAN with a **hard-wired NE pulse** from the ECM (ECM NEO to C27-14). B2286 / P0335 set if they disagree; with both missing, cranking stops after about 6 s (press) or runs up to 30 s (press and hold) (`listed`, ttguide). So XIAO #3 (or the gateway) must generate an NE pulse from BMW RPM, and the gateway must send 0x1C4.
+- The certification ECU also waits on an ECM "EFI code" exchange. Without the ECM, STAR may be blocked (`unconfirmed`). Not defeated in this build: test A-6 decides between the STAR path and the XIAO #3 start gate.
+
 ## Layout (`untested`)
 
 ```
