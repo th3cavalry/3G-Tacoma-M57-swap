@@ -4,7 +4,7 @@
 
 ## Goal (owner decision)
 
-Let the DDE control the A/C compressor. Keep the Tacoma manual A/C controls.
+Let the DDE control the A/C compressor. Keep the Tacoma manual A/C controls. (Adapted after research: on the E70 the DDE only vetoes; see below.)
 
 ## How the stock 2016 Tacoma does it
 
@@ -19,34 +19,35 @@ Let the DDE control the A/C compressor. Keep the Tacoma manual A/C controls.
 | On lock-sensor trucks the amplifier expects a lock signal shortly after commanding the clutch; no signal = clutch off | forum | [4] |
 | 3rd gen Tacoma compressor is belt-driven with a magnetic clutch | secondary | [5] |
 
-## The compressor problem
+## How the BMW E70 does it (targeted findings 2026-12-16)
 
-The 2GR compressor will not bolt to the M57, so the BMW compressor is likely. Unknowns:
-- Is the donor E70 35d compressor **clutched**, or a **clutchless variable** unit controlled by the BMW climate module through a control valve? Not confirmed. Check the donor: 2-wire clutch connector at the front, or a valve connector at the back.
-- It has no Toyota lock sensor, so the Tacoma amplifier will shut the A/C off unless the lock signal is supplied.
-- Does the EDC17CP09 in the E70 have a usable compressor relay output? Not confirmed.
+| Claim | Status | Source |
+|---|---|---|
+| The IHKA (climate module) is the master for the A/C compressor; its command is turned into a variable, proportional drive of the compressor **control valve by the junction box (JBE)** | `listed` | BMW ST605 E70 Climate Control [6] |
+| The engine electronics can request a compressor shut-off, via the JBE | `listed` | [6] |
+| E70 compressors (N52) have a magnetic clutch plus an external control valve | `listed` | [6] |
+| X5 xDrive35d 2009-13 compressor is listed as "A/C compressor with clutch", BMW 64 52 9 185 146 | `listed` (parts catalog) | [7] |
+| One forum reply says the E70 may have no clutch; that fits early clutchless N62 units, not the 35d | `unconfirmed` | [8] |
+| No A/C compressor output was found on the DDE pinout analogy | `analogy` | [05](05-dde.md) |
 
-## Concept A: DDE controls the compressor (owner preference, `untested`)
+**So the DDE does not drive the compressor directly on the E70.** It only asks for a shut-off. The "DDE controls the compressor" plan is adapted below so the DDE still has the final say.
+
+## Baseline: Tacoma controls, DDE has veto (`untested`)
 
 ```
-Tacoma knobs --> A/C amplifier --CAN (A/C request)--> gateway --> DDE (climate frame, 0x1B5 in repo notes)
-DDE --> compressor relay output (if it exists) --> BMW compressor clutch
-Gateway --> Tacoma CAN: engine speed for the amplifier
-XIAO#3 --> fake lock-sensor pulse to A14-4/A14-33 (synced to engine RPM) so the amplifier stays happy
+Tacoma knobs --> Tacoma A/C amplifier --MGC--> MG CLT relay coil
+MG CLT relay contact --> DDE-permit relay contact (series) --> BMW compressor clutch (2-wire)
+Gateway: reads the DDE's compressor shut-off / A/C-load frames on PT-CAN --> drives the permit relay
+         sends engine speed (likely 0x1C4) to the Tacoma amplifier
+         sends the A/C request to the DDE as the climate frame (0x1B5 in repo notes; clears or avoids 4BF3)
+XIAO#3:  PWM to the compressor control valve (low-side MOSFET + flyback diode), fixed duty to start
+         fake lock-sensor pulse to amplifier A14-4 / A14-33, synced to engine RPM
 ```
 
-- Supplying the climate frame also clears DDE fault 4BF3 instead of masking it.
-- The DDE then knows the A/C load for idle-up and torque.
-
-## Concept B: fallback
-
-- Tacoma amplifier keeps grounding the MG CLT relay (factory path).
-- A DDE-controlled relay contact (or a gateway-driven relay) in series acts as a "permit".
-- Lock-sensor pulse still needed.
-
-## If the BMW compressor is clutchless
-
-Needs a PWM drive on the control valve. The DDE may have no output for it. Options: an ESP32 PWM driver commanded by the gateway, or use a clutched compressor that fits the M57 bracket. Decide after inspecting the donor.
+- The DDE gets the A/C load and can veto (shut-off during full load, overheating, start), which is the factory BMW split.
+- The valve duty-to-displacement curve was not found. Start with a fixed duty and tune by evaporator temperature (Tacoma 0x354 AC_EVAP_TEMP, `dbc`).
+- The Tacoma DBC shows the compressor state on 0x237 (B0 0x01 on / 0x00 off) and AC_ARMED on 0x3B0 ([../tacoma-can-map.md](../tacoma-can-map.md)). Which ECU sends them is not known.
+- Alternative: since the JBE stays in the truck ([01](01-two-bus-architecture.md)), it could drive the valve natively if it got IHKA commands on K-CAN. That needs a K-CAN source we don't have, so it is not the baseline.
 
 ## Failure modes
 
@@ -55,7 +56,8 @@ Amplifier sees no lock signal: A/C cuts out after a few seconds, A/C light blink
 ## Open questions
 
 - Donor compressor type.
-- DDE compressor output and its pin.
+- Which PT-CAN frame carries the DDE compressor shut-off / A/C load, and its layout.
+- Valve control frequency and duty range.
 - Tacoma A/C request and engine-speed frame IDs (CAN log with the ECM running, A/C on and off).
 - Lock-sensor signal shape and pulses per rev (scope it before the 2GR comes out).
 
@@ -73,3 +75,6 @@ Amplifier sees no lock signal: A/C cuts out after a few seconds, A/C light blink
 3. [TacomaWorld MG CLT relay post](https://www.tacomaworld.com/posts/30766338)
 4. [TacomaWorld lock sensor post](https://www.tacomaworld.com/posts/29742349)
 5. [go-parts Tacoma A/C compressor overview](https://www.go-parts.com/garage/a-c-compressor-toyota-tacoma-2016-2025)
+6. [BMW ST605 E70 Climate Control Systems](https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST605%20E70%20Complete%20Vehicle/08_E70%20Climate%20Control%20Systems.pdf)
+7. [Pelican Parts E70 A/C compressors](https://www.pelicanparts.com/cat/r_be70/ventac_a-c-compressors-and-parts)
+8. [Bimmerfest E70 A/C clutch relay thread](https://www.bimmerfest.com/threads/ac-clutch-relay-location.1479739/)
