@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-16 (latest)
+
+- Researched which frames each side needs; written up in [gateway-frame-plan](gateway-frame-plan.md). BMW side is mostly emulation (CAS, DSC, KOMBI, GWS frames); Toyota side is mostly translation (RPM, coolant, pedal/torque, gear) plus ECM alive/network-management frames. New risk: the certification ECU also needs a hard-wired NE engine-speed pulse, and may block STAR without the ECM's "EFI code" exchange.
+- Wrote detailed testing criteria in [testing](testing/README.md), phased for the real situation: the Tacoma stays whole and driven until swap day (in-vehicle captures and ECM-unplugged tests), and the E70 donor has no power and is being stripped (unpowered teardown checks, then bench-powered modules).
+
 ## 2026-12-16 (late night)
 
 - **Decision: no CAS3.** Keeping it meant keeping the JBE and a private K-CAN stub; too much hassle. CAS3, JBE and K-CAN are dropped. The DDE and EGS get their immobiliser function removed by a flashing service (not documented here), with original flash backups kept off the repo.
