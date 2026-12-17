@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-16 (later)
+
+- Researched every remaining subsystem and wrote a ground-floor baseline in [subsystems](subsystems/README.md): two-bus architecture, Toyota ABS/VSC to BMW, wheel speed, 4x4 dial and ATC700, DDE, CAS3, EGS power-up, Tacoma chassis integration, brake pedal, shifter interlock, pedal and fuel, controller allocation, A/C. Everything is unverified and untested.
+- Controller plan: ESP32-CAN-X2 = gateway; XIAO #1 shifter, #2 transfer case, #3 Tacoma I/O (start bridge, brake monitor, A/C lock pulse), #4 bench sniffer, #5 spare; T-Beam Supreme = logger / GPS reference / LoRa telemetry only, out of the control path.
+- Corrections to earlier notes:
+  - The CAS3 produces KL15 and 15WUP, so Tacoma IG2 cannot drive KL15. The Tacoma start request is bridged to the CAS3 button input instead. README updated.
+  - The Tacoma skid control ECU (not the ECM) makes SP1 and the meter speed. The A/C amplifier gets engine speed over CAN, not a 0-12 V wire. [how-it-works](how-it-works.md) section 6 is out of date on both points.
+  - BMW E70 training material lists the PT-CAN terminators in the DSC and EMF. Both are gone in this build, so the trunk needs two 120 ohm terminators.
+  - CAS3-to-EGS/DDE traffic may depend on the JBE. Bench test with and without it before deciding whether the JBE stays.
+- Decision: DDE to control the A/C compressor. Open: donor compressor type (clutched or clutchless), DDE compressor output, Tacoma A/C amplifier lock-sensor signal.
+- An AI-generated answer on the four biggest unknowns was reviewed. Termination claim confirmed; DDE pinout, VGSG connectors (two 8-pin vs 9/6/18-pin), CAS "K-CAN only" and wheel-speed scaling explanation kept as `unconfirmed` or rejected.
+
 ## 2026-12-16
 
 - Researched the 2016 Tacoma automatic shifter and wrote a rough draft in [shifter](shifter.md). The lever is cable-driven. The park/neutral (range) switch is on the transmission and sends P/R/N/D to the ECM. The shifter itself only has the S, "+" and "-" contact switches plus the shift-lock solenoid.
