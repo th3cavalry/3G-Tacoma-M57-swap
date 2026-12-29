@@ -80,3 +80,7 @@ The gateway and swap library are written to be useful for other people's swaps. 
 - **Status words:** `untested` (nothing tried on real hardware), `listed` (named in a published source), `dbc` (taken from a community CAN database for a related chassis), `verified` (confirmed on our own bench or truck), `unconfirmed` (secondary or AI-generated source, or sources disagree; do not wire from it). Everything is `untested` today. In [how-it-works](docs/how-it-works.md) and the subsystem pages, `analogy` marks facts from a different chassis.
 - **No dumps, logs with VINs, or personal data** are committed. `.gitignore` blocks `*.bin` and `logs/`.
 - **Add a source** next to any claim about a CAN ID, pin or fault code.
+
+## Donor options
+
+See [docs/donor-build-sheet.md](docs/donor-build-sheet.md) for the donor's factory options and which ones affect the swap.
