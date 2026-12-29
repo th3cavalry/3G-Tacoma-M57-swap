@@ -44,8 +44,8 @@ Ordered roughly by when it blocks something. Every test has detailed criteria in
 
 ## Module decisions
 
-- [ ] A/C: DDE controls the compressor (decided). Still to find: donor compressor type, DDE compressor output, lock-sensor emulation ([subsystems/13](subsystems/13-air-conditioning.md)).
-- [ ] Cruise control: on the DDE (needs the stalk translated to 0x194) or none.
+- [ ] A/C: Tacoma amplifier switches the clutch, DDE vetoes, XIAO #3 drives the valve. Still to find: DDE release frame, valve PWM, pressure cut-off, lock-sensor emulation ([subsystems/13](subsystems/13-air-conditioning.md)).
+- [ ] Cruise control (decided: keep the Tacoma stalk): translate to 0x194 and prove brake cancel ([subsystems/15](subsystems/15-cruise-control.md)).
 - [ ] ACSM and EMF: confirm what, if anything, depends on them.
 - [ ] What else the DDE takes from the JBE: brake lamp, alternator load, fuel level.
 

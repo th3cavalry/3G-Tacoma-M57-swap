@@ -4,7 +4,7 @@
 
 ## Goal (owner decision)
 
-Let the DDE control the A/C compressor. Keep the Tacoma manual A/C controls. (Adapted after research: on the E70 the DDE only vetoes; see below.)
+Keep the Tacoma manual A/C controls and run the clutched BMW compressor, with the DDE able to veto it. The earlier idea of the DDE driving the compressor is dropped: on the E70 it does not (see below).
 
 ## How the stock 2016 Tacoma does it
 
@@ -49,13 +49,21 @@ XIAO#3:  PWM to the compressor control valve (low-side MOSFET + flyback diode), 
 - The Tacoma DBC shows the compressor state on 0x237 (B0 0x01 on / 0x00 off) and AC_ARMED on 0x3B0 ([../tacoma-can-map.md](../tacoma-can-map.md)). Which ECU sends them is not known.
 - There is no JBE in this build ([01](01-two-bus-architecture.md)), so the valve drive has to come from XIAO #3.
 
+## Owner confirmation (2026-12-29)
+
+The owner has replaced a failed clutch magnet on an E70 35d compressor, so treat the 35d compressor as clutched. It also has a control valve, so engaging the clutch alone is not expected to give cooling.
+
+## High-pressure protection (open)
+
+With the IHKA and JBE gone, confirm what still reads refrigerant pressure and drops the clutch once the custom lines are made: the Tacoma pressure sensor kept on the new lines, or the donor sensor read by XIAO #3. Do not run the system without one.
+
 ## Failure modes
 
 Amplifier sees no lock signal: A/C cuts out after a few seconds, A/C light blinks. Lock pulse not following RPM: same. DDE does not get the request: no idle-up, possible stall at idle with A/C load.
 
 ## Open questions
 
-- Donor compressor type.
+- Refrigerant pressure sensor and high-pressure cut-off.
 - Which PT-CAN frame carries the DDE compressor shut-off / A/C load, and its layout.
 - Valve control frequency and duty range.
 - Tacoma A/C request and engine-speed frame IDs (CAN log with the ECM running, A/C on and off).
@@ -64,6 +72,9 @@ Amplifier sees no lock signal: A/C cuts out after a few seconds, A/C light blink
 ## Bench tests
 
 - [ ] Inspect donor compressor connectors.
+- [ ] On a running E70 35d, log 0x1B5 with A/C off, on and max.
+- [ ] Same car: log the DDE compressor release / shut-off as the A/C cycles, at start, idle and full throttle.
+- [ ] Same car: scope clutch and control valve together (valve PWM frequency and duty).
 - [ ] Scope the Tacoma lock sensor at idle and at 2,000 rpm.
 - [ ] Log Tacoma CAN with A/C on/off.
 - [ ] Feed a fake lock pulse to the amplifier on the bench; confirm it keeps MGC on.

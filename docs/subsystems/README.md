@@ -23,7 +23,8 @@ Decision (2026-12-16): **no CAS3, no JBE, no K-CAN.** The DDE and EGS have their
 | 10 | [shifter-brake-interlock](10-shifter-brake-interlock.md) | Shift-lock logic (works with [../shifter.md](../shifter.md)) |
 | 11 | [accelerator-and-fuel](11-accelerator-and-fuel.md) | Pedal and fuel pump, brief baseline |
 | 12 | [controller-allocation](12-controller-allocation.md) | Which controller does what, power front-ends, pin budgets |
-| 13 | [air-conditioning](13-air-conditioning.md) | DDE-controlled compressor, Tacoma A/C amplifier |
+| 13 | [air-conditioning](13-air-conditioning.md) | Clutched BMW compressor, Tacoma A/C amplifier, DDE veto |
+| 15 | [cruise-control](15-cruise-control.md) | Toyota stalk translated to 0x194 |
 | 14 | [immobiliser-and-security](14-immobiliser-and-security.md) | No-CAS decision, immobiliser removal requirements, theft protection |
 
 ## Overall system diagram (`untested`)

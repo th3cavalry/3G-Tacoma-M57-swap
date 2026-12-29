@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-29
+
+- Cruise: keep the factory Tacoma stalk and translate it to 0x194. New page [subsystems/15](subsystems/15-cruise-control.md).
+- A/C: owner confirmed from a past repair that the E70 35d compressor is clutched. Added pressure cut-off as an open item and a capture list for a running E70 ([subsystems/13](subsystems/13-air-conditioning.md)).
+- Recoding the vehicle order will not give basic climate controls; the DDE only needs the climate messages.
+
 ## 2026-12-16 (latest)
 
 - Researched which frames each side needs; written up in [gateway-frame-plan](gateway-frame-plan.md). BMW side is mostly emulation (CAS, DSC, KOMBI, GWS frames); Toyota side is mostly translation (RPM, coolant, pedal/torque, gear) plus ECM alive/network-management frames. New risk: the certification ECU also needs a hard-wired NE engine-speed pulse, and may block STAR without the ECM's "EFI code" exchange.

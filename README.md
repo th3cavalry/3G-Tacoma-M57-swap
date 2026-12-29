@@ -18,7 +18,8 @@ Single place to track everything about putting a BMW M57 diesel drivetrain from 
 | Shifter | Toyota shifter read by an ESP32 that emulates the BMW side for the transmission controller |
 | Fuel | Undecided. Option: keep the BMW fuel pump module and have it control the external Bosch 044 pump |
 | Starting | Tacoma push-button start kept. **No CAS3**: Tacoma IG drives the BMW KL15/15WUP relay and the Tacoma STAR output drives the BMW starter through an EGS P/N interlock, both behind a hidden kill switch (see [docs/subsystems/06-power-and-start.md](docs/subsystems/06-power-and-start.md)) |
-| A/C | Tacoma manual controls kept; DDE to control the compressor (see [docs/subsystems/13-air-conditioning.md](docs/subsystems/13-air-conditioning.md)) |
+| A/C | Tacoma manual controls kept; Tacoma amplifier switches the clutched BMW compressor, DDE can veto, an ESP32 drives the control valve (see [docs/subsystems/13-air-conditioning.md](docs/subsystems/13-air-conditioning.md)) |
+| Cruise | Factory Tacoma stalk kept, translated to BMW 0x194 (see [docs/subsystems/15-cruise-control.md](docs/subsystems/15-cruise-control.md)) |
 | Kept from donor | DDE, engine, 6HP28 + controller, transfer case. **CAS3, JBE and keys not used**: immobiliser removed in the DDE and EGS (see [docs/subsystems/14-immobiliser-and-security.md](docs/subsystems/14-immobiliser-and-security.md)) |
 | Use | Off-road only (Baja / trophy sand dune race truck), but it should still be comfortable, so NVH matters in the mount and driveline choices |
 
