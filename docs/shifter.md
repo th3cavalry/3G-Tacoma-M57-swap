@@ -164,7 +164,7 @@ Mapping (all `untested`):
 
 1. The console and the dash both light PRNDL positions on the real truck. Does the shifter have its own position output, or are both lit from the transmission switch? Test: with ignition on, unplug the range switch. If both go dark, the shifter has no P/R/N/D sensing of its own.
 2. Real T23 and shift-lock connector pin counts and layout on the 2016 shifter (5-pin vs 12-pin descriptions disagree).
-3. Does the 6HP28 EGS accept the selector over PT-CAN alone, or does it also need LIN?
+3. Does the 6HP28 EGS accept the selector over PT-CAN alone, or does it also need LIN? The 35d diagram wires selector LIN to transmission pin 8 ([e70-35d-wiring.md](e70-35d-wiring.md)); whether it is required is still a bench question.
 4. What the EGS does if the GWS frames stop, or report an invalid selection.
 5. N and D pin numbers on P1, and any overlap between positions as the wiper moves.
 6. Which Toyota modules (smart key, reverse lamps, cluster, A/C) still use P/R/N/D, now that the ECM is gone.

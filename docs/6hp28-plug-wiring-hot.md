@@ -1,5 +1,7 @@
 # 6HP28 transmission and shifter plug wiring (House of Torque notes)
 
+> **Compare with BMW:** the [2011 35d diagram](e70-35d-wiring.md) feeds the selector and transmission from fused terminal 30G plus the 15WUP wake-up line, not the main relay and ignition listed below. It uses 16-pin numbering (X8532), so the 12-pin numbers here do not carry over.
+
 Pin lists for the engine-bay transmission plug and the electronic shifter plug, as published by House of Torque on their Auto Transmission Wiring page (https://house-of-torque.com/auto-transmission-wiring/). The page shows these as images; this is a hand transcription from a screenshot of the page.
 
 **Status: `listed`.** A vendor's wiring notes, not verified on our donor and not tested. Wire colours were read from small photos. Confirm every pin against the BMW wiring diagram for the donor and a meter before powering. The vendor's text says nothing about message content, only how to wire the plugs.
