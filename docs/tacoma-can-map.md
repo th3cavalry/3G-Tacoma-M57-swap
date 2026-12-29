@@ -59,6 +59,26 @@ Sender inferred from names (PCM/ENG/ECT = engine/transmission ECM). Verify each 
 - 0x1D3 PCM_CRUISE_2 (listed but not seen in its captures).
 - Cycle times for every frame.
 
+## Spreadsheet cross-check (2026-12-29)
+
+Compared with the two spreadsheets in the same CAN_Decoding folder (`dbc`, `untested`).
+
+- `..._hs_can_signals.xlsx` marks signals on 0x1D3 and 0x260 "confirmed", but its own message notes say neither frame appeared in any capture. Treat both as unconfirmed.
+- It marks VSCACT (0x226 bit 36) "unverified".
+- TRCACT and ABSSLP (0x220) are marked "confirmed", but the DBC note says they stayed 0 in normal driving and still need a traction event to confirm.
+- `..._service_pids.xlsx` holds ScanGauge request/response PIDs, not broadcast frames, so it adds nothing to the gateway's frame list. Its ECM and transmission PIDs should stop answering once those are removed (`untested`). The TPMS entries may keep working.
+- Its "Signed" column does not match the DBC: the DBC defines nearly all signals as unsigned. Take signedness, and anything you generate code from, from the DBC.
+- The 0x4AD note (DBC and spreadsheet) calls the engine a 1GR-FE. A 3rd gen Tacoma V6 is the 2GR-FKS, so treat that message's description with caution.
+
+## Extra captures for traction control and ABS
+
+Add to [Phase A test A-1](testing/A-tacoma-in-vehicle.md), in a safe open area:
+
+- [ ] Hard launch on loose dirt with TRAC on, to catch the torque cut.
+- [ ] A stop that triggers ABS.
+- [ ] The same launch with TRAC off, for comparison.
+- [ ] Keep the raw logs, not just decoded values.
+
 ## Bench tests
 
 - [ ] Log the stock truck with the ECM in; confirm each ID and scale against this DBC.
