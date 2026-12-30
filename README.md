@@ -58,6 +58,7 @@ Full per-subsystem baseline (unverified): [docs/subsystems](docs/subsystems/READ
 | [docs/e9x-bench-notes.md](docs/e9x-bench-notes.md) | What a long E9x bench-setup forum thread says about bus layout, wake-up, counters and checksums, and power faults |
 | [docs/e65-pt-can-notes.md](docs/e65-pt-can-notes.md) | E65 PT-CAN reverse-engineering repo: the 6HP26's required message list and decoded layouts |
 | [docs/e70-35d-dde-keep-depin.md](docs/e70-35d-dde-keep-depin.md) | DDE, transmission, transfer case, A/C, fan and starting wire colours, with keep / depin status |
+| [docs/wiring-draft.md](docs/wiring-draft.md) | **Start here for wiring:** rough draft of how all the BMW electronics connect into the Tacoma |
 | [docs/tacoma-wiring.md](docs/tacoma-wiring.md) | Tacoma starting, charging, CAN, pedal, cruise, brake switch and A/C wiring |
 | [docs/modules.md](docs/modules.md) | Every donor module: keep / replace / disable, the frames and DDE faults tied to it |
 | [docs/can-reference.md](docs/can-reference.md) | CAN IDs, bus notes and fault codes collected so far, with confidence levels |
