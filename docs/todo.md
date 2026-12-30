@@ -33,9 +33,11 @@ From the 2026-12-30 wiring read:
 - [ ] Check starter solenoid current against the Tacoma AM2 1 30 A fuse.
 - [ ] Check BMW alternator rating against the 140 A ALT fuse and cable.
 - [ ] Measure Tacoma CAN DLC3 6-14 with the ECM plugged in and unplugged.
-- [ ] Count the stop lamp switch contacts on the truck.
+- [ ] Meter both stop lamp switch contacts on the truck.
+- [ ] Plan a new home for ground point ED before the 2GR comes out.
+- [ ] Check vacuum or hydraulic brake booster.
+- [ ] Stand-ins for the meter's oil pressure and oil level switches.
 - [ ] Meter compressor valve pins 3 and 1 against 2 on the donor.
-- [ ] Pull the remaining Tacoma diagrams: 4WD, transmission / shift interlock, engine performance, power and ground distribution.
 
 ## Bench: DDE and transmission
 

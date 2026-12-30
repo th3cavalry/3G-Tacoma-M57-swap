@@ -10,7 +10,7 @@ Newest first.
 
 ## 2026-12-30
 
-- Read E70 35d and 2016 Tacoma wiring diagrams from the LEMON manuals. Added [e70-35d-dde-keep-depin](e70-35d-dde-keep-depin.md) and [tacoma-wiring](tacoma-wiring.md), and noted findings in the subsystem pages. Nothing verified on hardware.
+- Read E70 35d and 2016 Tacoma wiring diagrams from the LEMON manuals. Added [e70-35d-dde-keep-depin](e70-35d-dde-keep-depin.md) and [tacoma-wiring](tacoma-wiring.md), and noted findings in the subsystem pages. Nothing verified on hardware. Later the same day added 4WD, shifter, grounds, power, cluster and brake wiring to [tacoma-wiring](tacoma-wiring.md).
 
 ## 2026-12-16 (latest)
 
