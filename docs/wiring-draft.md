@@ -34,8 +34,8 @@ flowchart LR
 |---|---|---|
 | BMW fuse and relay box | Main feeds, DDE main relay, engine fuses, KL15, starter, fan, pump relays | Engine bay |
 | Controller box | Gateway, XIAO 1, 2, 3 | Cab |
-| ECM bulkhead | Pigtail from the old Toyota ECM connectors | Where the ECM was |
-| DDE, EGS | Donor modules | BMW mounting or cool airflow |
+| DDE | Donor module, Toyota ECM wires repinned into its connectors (section 14) | Where the Toyota ECM was, right end of dash |
+| EGS | Donor module | BMW mounting or cool airflow |
 
 ## 3. Power
 
@@ -201,3 +201,27 @@ XIAO 3 --fake lock pulse--> A/C amp
 4. Brake: inverter or second switch.
 5. Fuse 3 and the other engine fuses, traced on the donor.
 6. ATC700 sensor pins.
+
+## 14. Repinning the Toyota ECM wires (owner plan, 2026-12-30)
+
+The DDE sits where the Toyota ECM was. Toyota terminals will not fit the DDE connectors, so each reused wire needs a new BMW terminal or a pigtail splice. Check every wire by continuity; colours are from the diagrams.
+
+| Toyota ECM wire | To | Note |
+|---|---|---|
+| STA, E13-12 (YEL) | DDE X20001/7 | Confirm the DDE accepts this level (?) |
+| STP, E13-16 (PNK) | DDE X20001/11 (test) | 12 V when pressed |
+| ST1-, E13-15 (VIO) | Inverter, then DDE X20001/3 | Wrong polarity for direct connection (?) |
+| IGSW, E14-7 (PNK) | KL15 relay coil, via kill switch | Meter when it is live (?) |
+| Pedal VCPA 19, VCP2 29 | DDE X20001/38, 39 | BMW pedal at the far end; match tracks first |
+| Pedal VPA 26, VPA2 21 | DDE X20001/28, 29 | Same |
+| Pedal EPA 27, EPA2 28 | DDE X20001/18, 23 | Same |
+| CAN E13-27 (BLK), E13-35 (WHT) | Gateway, **not** the DDE | DDE is on BMW PT-CAN |
+| CCS, E13-17 (BLK) | XIAO 3 or gateway | Cruise stalk |
+| Range P E12-18, R E12-17, N E12-28, D E12-27 | XIAO 1 | Shifter |
+| SFTD E13-7, SFTU E13-8, S E13-32 | XIAO 1 | Floor switch |
+| NEO wire to cert ECU C27-14 | XIAO 3 | Engine speed pulse |
+| ACT, AC1 | XIAO 3 | A/C |
+| +B, +B2, BATT | Do not reuse for the DDE | +B is dead without the ECM. Run new fused feeds |
+| ECM grounds | Do not reuse | Points ED and EE leave with the 2GR. Run new DDE grounds |
+
+Check that the donor engine harness (X20008, X20009, X200061) reaches the new DDE location through the firewall. It may need extending.
