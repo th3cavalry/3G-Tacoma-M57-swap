@@ -225,3 +225,11 @@ The DDE sits where the Toyota ECM was. Toyota terminals will not fit the DDE con
 | ECM grounds | Do not reuse | Points ED and EE leave with the 2GR. Run new DDE grounds |
 
 Check that the donor engine harness (X20008, X20009, X200061) reaches the new DDE location through the firewall. It may need extending.
+
+## 15. Firewall pass-through (owner plan: Deutsch DT)
+
+- Engine harness wires from X20008, X20009 and X200061: about 90 before depinning, about 60 after.
+- DT tops out at 12 cavities, size 16 contacts (13 A, 14-20 AWG). Expect 6 to 8 or more connectors once power, fan and CAN are added. A single large round bulkhead (Deutsch HDP20) is the alternative.
+- Group by function: injectors in their own connector with each pair twisted; crank, cam and rail pressure away from injectors and glow wiring.
+- Key or label each connector so two cannot be swapped.
+- Check the smallest donor wire gauge against the contact and seal range.
