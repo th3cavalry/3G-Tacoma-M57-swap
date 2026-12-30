@@ -226,10 +226,15 @@ The DDE sits where the Toyota ECM was. Toyota terminals will not fit the DDE con
 
 Check that the donor engine harness (X20008, X20009, X200061) reaches the new DDE location through the firewall. It may need extending.
 
-## 15. Firewall pass-through (owner plan: Deutsch DT)
+## 15. Firewall pass-through (organised by system)
 
-- Engine harness wires from X20008, X20009 and X200061: about 90 before depinning, about 60 after.
-- DT tops out at 12 cavities, size 16 contacts (13 A, 14-20 AWG). Expect 6 to 8 or more connectors once power, fan and CAN are added. A single large round bulkhead (Deutsch HDP20) is the alternative.
-- Group by function: injectors in their own connector with each pair twisted; crank, cam and rail pressure away from injectors and glow wiring.
-- Key or label each connector so two cannot be swapped.
-- Check the smallest donor wire gauge against the contact and seal range.
+| Connector | Carries | Suggested type |
+|---|---|---|
+| Power | DDE supply, grounds, wake-ups, relay controls | DT, or DTP for anything over 13 A per pin |
+| Injectors | X200061, 12 wires, each pair twisted | DT 12-way |
+| Actuators | Rail valves, throttle, turbo, EGR, glow module LIN and ground | DT |
+| Sensors and CAN | All sensor wires, PT-CAN twisted | One large Deutsch DRC |
+
+- Glow plug power runs from the glow module to the plugs on the engine side, so it does not cross the firewall.
+- Use different sizes or keys so no two connectors can be swapped.
+- Leave about 20% spare cavities and plug unused ones.
