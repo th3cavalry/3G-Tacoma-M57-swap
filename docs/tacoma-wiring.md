@@ -153,7 +153,11 @@ Transfer actuator pin 9 (L4, VIO) and the 4WD ECU 4WDL line also reach the skid 
 
 ## Brakes
 
-The diagrams cover hydraulic and vacuum booster versions. Check which this truck has. With a vacuum booster, plumb it to the M57 vacuum pump.
+This truck has the **vacuum booster** (owner, 2026-12-30).
+
+- Feed the booster from the M57's vacuum pump.
+- Keep the vacuum warning switch wired: it shares the meter's brake warning input (pin 28, LT GRN) with the fluid level switch.
+- Skid ECU: pin 12 IG1 (GRN), pin 14 SP1 (GRN) to the meter, pin 35 STP (LT BLU). ADD/4WD signals arrive on pins 3 and 5.
 
 ## Diagram pages
 

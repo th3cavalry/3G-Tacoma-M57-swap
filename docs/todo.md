@@ -35,7 +35,7 @@ From the 2026-12-30 wiring read:
 - [ ] Measure Tacoma CAN DLC3 6-14 with the ECM plugged in and unplugged.
 - [ ] Meter both stop lamp switch contacts on the truck.
 - [ ] Plan a new home for ground point ED before the 2GR comes out.
-- [ ] Check vacuum or hydraulic brake booster.
+- [ ] Plumb the vacuum brake booster to the M57 vacuum pump; check the warning switch stays off at idle.
 - [ ] Stand-ins for the meter's oil pressure and oil level switches.
 - [ ] Meter compressor valve pins 3 and 1 against 2 on the donor.
 

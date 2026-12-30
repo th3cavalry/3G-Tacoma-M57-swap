@@ -6,6 +6,8 @@
 
 One Toyota stop-lamp switch feeds everything on the BMW side that needs brake state, without disturbing the Toyota stop lamps or skid ECU.
 
+This truck has a **vacuum booster** (owner, 2026-12-30), so the hydraulic-booster skid ECU rows below do not apply. It needs vacuum from the M57's pump.
+
 ## Findings
 
 | Claim | Status | Source |
