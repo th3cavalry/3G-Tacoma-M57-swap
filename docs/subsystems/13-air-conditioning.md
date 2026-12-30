@@ -19,6 +19,13 @@ Keep the Tacoma manual A/C controls and run the clutched BMW compressor, with th
 | On lock-sensor trucks the amplifier expects a lock signal shortly after commanding the clutch; no signal = clutch off | forum | [4] |
 | 3rd gen Tacoma compressor is belt-driven with a magnetic clutch | secondary | [5] |
 
+### Manual diagram findings (2026-12-30, `listed`)
+
+- MG CLT relay coil is on amplifier pin 18; relay feed is IG1 2 (10 A); output goes to compressor clutch pin 1.
+- The amplifier and ECM also have two hard wires: ACT (amp 9, ECM 16) and AC1 (amp 37, ECM 1). Something must stand in for them, so CAN alone may not be enough.
+- E70 control valve and refrigerant pressure sensor both wire to the JBE, so both need a new home.
+- Wiring: [../tacoma-wiring.md](../tacoma-wiring.md), [../e70-35d-dde-keep-depin.md](../e70-35d-dde-keep-depin.md).
+
 ## How the BMW E70 does it (targeted findings 2026-12-16)
 
 | Claim | Status | Source |

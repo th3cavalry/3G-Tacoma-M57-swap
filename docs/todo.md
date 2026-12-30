@@ -27,6 +27,16 @@ Ordered roughly by when it blocks something. Every test has detailed criteria in
 - [ ] Unplug the ECM with the truck intact and read codes in every Toyota module.
 - [ ] Confirm STP and ST1- at the ECM connector.
 
+From the 2026-12-30 wiring read:
+
+- [ ] Meter E70 fuse 3 and DDE X20002 4/6/8: the diagram labels the feed "hot at all times".
+- [ ] Check starter solenoid current against the Tacoma AM2 1 30 A fuse.
+- [ ] Check BMW alternator rating against the 140 A ALT fuse and cable.
+- [ ] Measure Tacoma CAN DLC3 6-14 with the ECM plugged in and unplugged.
+- [ ] Count the stop lamp switch contacts on the truck.
+- [ ] Meter compressor valve pins 3 and 1 against 2 on the donor.
+- [ ] Pull the remaining Tacoma diagrams: 4WD, transmission / shift interlock, engine performance, power and ground distribution.
+
 ## Bench: DDE and transmission
 
 - [ ] After immobiliser removal: bench-boot DDE + 6HP28 controller on a terminated PT-CAN with a KL15/15WUP relay. Record every complaint, then add a synthetic 0x130 (and 0x2FC) and compare.

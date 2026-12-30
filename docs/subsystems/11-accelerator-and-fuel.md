@@ -9,6 +9,8 @@
 - **Never** put an ESP32 DAC in the throttle path.
 - Second fallback (repo option): change the DDE plausibility to accept the Toyota pedal.
 
+Tacoma pedal and E70 DDE pedal pins are listed in [../tacoma-wiring.md](../tacoma-wiring.md).
+
 ## Fuel pump
 
 - Decision still open (see [todo](../todo.md)).

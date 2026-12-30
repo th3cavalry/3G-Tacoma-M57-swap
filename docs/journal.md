@@ -8,6 +8,10 @@ Newest first.
 - A/C: owner confirmed from a past repair that the E70 35d compressor is clutched. Added pressure cut-off as an open item and a capture list for a running E70 ([subsystems/13](subsystems/13-air-conditioning.md)).
 - Recoding the vehicle order will not give basic climate controls; the DDE only needs the climate messages.
 
+## 2026-12-30
+
+- Read E70 35d and 2016 Tacoma wiring diagrams from the LEMON manuals. Added [e70-35d-dde-keep-depin](e70-35d-dde-keep-depin.md) and [tacoma-wiring](tacoma-wiring.md), and noted findings in the subsystem pages. Nothing verified on hardware.
+
 ## 2026-12-16 (latest)
 
 - Researched which frames each side needs; written up in [gateway-frame-plan](gateway-frame-plan.md). BMW side is mostly emulation (CAS, DSC, KOMBI, GWS frames); Toyota side is mostly translation (RPM, coolant, pedal/torque, gear) plus ECM alive/network-management frames. New risk: the certification ECU also needs a hard-wired NE engine-speed pulse, and may block STAR without the ECM's "EFI code" exchange.

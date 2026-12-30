@@ -14,6 +14,8 @@ One Toyota stop-lamp switch feeds everything on the BMW side that needs brake st
 | Skid ECU reads STP (S1-7) and STP2 (S1-45) on the hydraulic-booster version; stop lamps run through a STOP relay the skid ECU controls (STPO) | `listed` | [2] |
 | BMW diesel logic: brake-light switch closed (to ground) when pedal not pressed; brake-light test switch closed (to B+) when pressed | `analogy` / `unconfirmed` (DDE5 harness supplier) | [3] |
 
+**Conflict (2026-12-30):** the LEMON stop lamp switch diagram shows a single contact (pin 2 from the STOP fuse, pin 1 out), unlike the two-contact STP / ST1- reading above. Check the switch on the truck before building on either.
+
 ### Targeted findings (2026-12-16)
 
 - E70 CAS3 takes the brake-light switch on KL54 and KL54T (`listed`, BMW ST605 CAS3). **No CAS3 in this build**, so that consumer is gone; the Tacoma certification ECU keeps reading its own stop-lamp switch for start.

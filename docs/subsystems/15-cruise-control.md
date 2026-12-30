@@ -16,6 +16,8 @@ Keep the factory Tacoma cruise stalk. An ESP32 reads it and sends the BMW cruise
 
 Source: [ttguide ECM terminals (2GR, radar cruise page)](https://www.ttguide.net/terminals-of-ecu-1152.html). The main ON/OFF button also needs to be captured.
 
+Manual diagram (2026-12-30): the stalk ladder reaches the ECM side through the spiral cable as pin 1 CCS (BLK) and pin 2 ECC (WHT/BLK).
+
 ## Limits and safety
 
 - The "brake function" of S544 relies on BMW stability control, which this build does not have. Do not count on downhill braking.
